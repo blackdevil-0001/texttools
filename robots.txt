@@ -1,4 +1,4 @@
 ﻿User-agent: *
 Allow: /
 
-Sitemap: https://texttools-in.netlify.app/sitemap.xml
+Sitemap: https://blackdevil-0001.github.io/texttools/sitemap.xml
