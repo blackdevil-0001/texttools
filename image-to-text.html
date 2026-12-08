@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f4f9">
+<title>Image to Text (OCR) — Free, No Upload | TextTools</title>
+<meta name="description" content="Extract text from images and screenshots with OCR in your browser. Supports English and Hindi. No sign-up, no image upload to a server.">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="logo" href="index.html">Text<span>Tools</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="word-counter.html">Word Counter</a>
+      <a href="hindi-typing.html">Hindi Typing</a>
+      <a href="image-to-text.html">Image to Text</a>
+      <a href="editor.html">Editor</a>
+    </nav>
+    <div class="header-actions"><button id="theme-btn" type="button">🌙</button></div>
+  </header>
+
+  <section class="hero">
+    <h1>Image to Text</h1>
+    <p>Drop a photo or screenshot and get editable text. The image is processed in your browser and never uploaded.</p>
+  </section>
+
+  <!-- Paste your AdSense code inside this div when approved -->
+  <div class="ad-slot"></div>
+
+  <main class="card">
+    <div id="drop" style="border:2px dashed var(--border);border-radius:10px;padding:26px;text-align:center;cursor:pointer">
+      <p style="margin:0 0 8px;font-size:32px">🖼️</p>
+      <p style="margin:0"><b>Click to choose an image</b> or drop it here</p>
+      <p class="hint" style="margin:6px 0 0">PNG, JPG, WebP, BMP · up to 10 MB</p>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+
+    <div class="row" style="margin-top:14px">
+      <label for="lang" style="white-space:nowrap">Language:</label>
+      <select id="lang" style="max-width:220px">
+        <option value="eng+hin">English + हिंदी</option>
+        <option value="eng">English only</option>
+        <option value="hin">हिंदी only</option>
+      </select>
+      <button class="btn" id="btn-extract" disabled>Extract text</button>
+      <span class="hint" id="status"></span>
+    </div>
+
+    <div id="preview-wrap" style="margin-top:14px" hidden>
+      <img id="preview" alt="Selected image" style="max-width:100%;max-height:260px;border-radius:8px;border:1px solid var(--border)">
+    </div>
+
+    <div class="field" style="margin-top:14px">
+      <label for="result">Extracted text</label>
+      <textarea id="result" style="height:220px" placeholder="The extracted text will appear here..."></textarea>
+    </div>
+    <div class="row">
+      <button class="btn secondary" id="btn-copy">Copy</button>
+      <button class="btn secondary" id="btn-download">Download .txt</button>
+      <button class="btn ghost" id="btn-editor">Open in editor</button>
+    </div>
+  </main>
+
+  <section class="card">
+    <h2>How OCR works here</h2>
+    <p>The Tesseract.js engine runs inside your browser using WebAssembly. The first extraction downloads the language data (a few MB) from a CDN; after that your browser may cache it. Your image itself is read locally and is not sent anywhere.</p>
+    <p>For best results use a clear, straight, well-lit image. Screenshots usually work very well.</p>
+    <h3>FAQ</h3>
+    <details>
+      <summary>Does it support Hindi?</summary>
+      <p>Yes. Choose “हिंदी only” or “English + हिंदी”. Hindi OCR works best with printed text, not handwriting.</p>
+    </details>
+    <details>
+      <summary>Why is the first run slow?</summary>
+      <p>The OCR engine and language data are downloaded once. On a slow connection this can take a few seconds.</p>
+    </details>
+  </section>
+
+  <footer>
+    <span>© <span id="year">2026</span> TextTools · Free browser tools</span>
+    <span><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></span>
+  </footer>
+</div>
+
+<script src="common.js"></script>
+<script>
+(function () {
+  var drop = document.getElementById('drop');
+  var fileInput = document.getElementById('file');
+  var preview = document.getElementById('preview');
+  var previewWrap = document.getElementById('preview-wrap');
+  var lang = document.getElementById('lang');
+  var extractBtn = document.getElementById('btn-extract');
+  var statusEl = document.getElementById('status');
+  var result = document.getElementById('result');
+  var pickedFile = null;
+  var tesseractLoading = null;
+
+  function loadTesseract() {
+    if (window.Tesseract) return Promise.resolve();
+    if (tesseractLoading) return tesseractLoading;
+    tesseractLoading = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+      s.onload = resolve;
+      s.onerror = function () { tesseractLoading = null; reject(new Error('CDN failed')); };
+      document.head.appendChild(s);
+    });
+    return tesseractLoading;
+  }
+
+  function chooseFile(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { window.ttToast('Please choose an image file'); return; }
+    if (file.size > 10 * 1024 * 1024) { window.ttToast('Image is larger than 10 MB'); return; }
+    pickedFile = file;
+    preview.src = URL.createObjectURL(file);
+    previewWrap.hidden = false;
+    extractBtn.disabled = false;
+    statusEl.textContent = 'Image ready';
+  }
+
+  drop.addEventListener('click', function () { fileInput.click(); });
+  fileInput.addEventListener('change', function () { chooseFile(fileInput.files[0]); });
+
+  ['dragenter', 'dragover'].forEach(function (evt) {
+    drop.addEventListener(evt, function (e) { e.preventDefault(); drop.style.borderColor = 'var(--primary)'; });
+  });
+  ['dragleave', 'drop'].forEach(function (evt) {
+    drop.addEventListener(evt, function (e) { e.preventDefault(); drop.style.borderColor = 'var(--border)'; });
+  });
+  drop.addEventListener('drop', function (e) {
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) chooseFile(e.dataTransfer.files[0]);
+  });
+
+  extractBtn.addEventListener('click', function () {
+    if (!pickedFile) return;
+    extractBtn.disabled = true;
+    result.value = '';
+    statusEl.textContent = 'Loading OCR engine (first time only)...';
+
+    loadTesseract()
+      .then(function () {
+        statusEl.textContent = 'Reading the image...';
+        return window.Tesseract.recognize(pickedFile, lang.value, {
+          logger: function (m) {
+            if (m.status === 'recognizing text') {
+              statusEl.textContent = 'Reading the image... ' + Math.round(m.progress * 100) + '%';
+            }
+          }
+        });
+      })
+      .then(function (res) {
+        var text = (res && res.data && res.data.text || '').trim();
+        result.value = text;
+        statusEl.textContent = text ? 'Done' : 'No text found in this image';
+        if (!text) window.ttToast('No text found — try a clearer image');
+      })
+      .catch(function () {
+        statusEl.textContent = 'Could not load the OCR engine — check your internet connection';
+      })
+      .then(function () { extractBtn.disabled = false; });
+  });
+
+  document.getElementById('btn-copy').addEventListener('click', function () {
+    if (!result.value) { window.ttToast('Nothing to copy yet'); return; }
+    window.ttCopy(result.value);
+  });
+  document.getElementById('btn-download').addEventListener('click', function () {
+    if (!result.value) { window.ttToast('Nothing to download yet'); return; }
+    window.ttDownload('image-text.txt', result.value);
+  });
+  document.getElementById('btn-editor').addEventListener('click', function () {
+    window.ttStore.set('editor-content', result.value);
+    location.href = 'editor.html';
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

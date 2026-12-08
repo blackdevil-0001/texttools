@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f4f9">
+<title>About TextTools</title>
+<meta name="description" content="About TextTools — free, private browser tools for editing, counting, cleaning and converting text.">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="logo" href="index.html">Text<span>Tools</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="word-counter.html">Word Counter</a>
+      <a href="hindi-typing.html">Hindi Typing</a>
+      <a href="image-to-text.html">Image to Text</a>
+      <a href="editor.html">Editor</a>
+    </nav>
+    <div class="header-actions"><button id="theme-btn" type="button">🌙</button></div>
+  </header>
+
+  <section class="hero"><h1>About TextTools</h1></section>
+
+  <section class="card">
+    <p>TextTools is a small collection of free text utilities that run entirely in your browser: an editor, a word counter, a case converter, a cleanup tool, a text comparer, English-to-Hindi typing, and image-to-text OCR.</p>
+    <p>The idea is simple: useful tools should not require an account, should not upload your text, and should still work when your connection is slow or missing. That is why the whole site is plain HTML, CSS and JavaScript with no backend.</p>
+    <h2>What you get</h2>
+    <ul>
+      <li>Local auto-save in the editor — your notes stay on your device</li>
+      <li>Correct character counting for Hindi and other Indic scripts</li>
+      <li>English-to-Devanagari typing without a Hindi keyboard</li>
+      <li>Share links and QR codes that carry the note in the URL itself</li>
+      <li>Speech-to-text and image-to-text using built-in browser capabilities</li>
+    </ul>
+    <p>Some features need the internet the first time they run (the OCR engine and speech recognition). Everything else works offline once loaded.</p>
+  </section>
+
+  <footer>
+    <span>© <span id="year">2026</span> TextTools · Free browser tools</span>
+    <span><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></span>
+  </footer>
+</div>
+<script src="common.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

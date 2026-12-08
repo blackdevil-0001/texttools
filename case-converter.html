@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f4f9">
+<title>Case Converter — UPPER, lower, Title, camelCase &amp; snake_case | TextTools</title>
+<meta name="description" content="Convert text to uppercase, lowercase, title case, sentence case, camelCase, PascalCase, snake_case, kebab-case and more. Free and instant.">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="logo" href="index.html">Text<span>Tools</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="word-counter.html">Word Counter</a>
+      <a href="hindi-typing.html">Hindi Typing</a>
+      <a href="image-to-text.html">Image to Text</a>
+      <a href="editor.html">Editor</a>
+    </nav>
+    <div class="header-actions"><button id="theme-btn" type="button">🌙</button></div>
+  </header>
+
+  <section class="hero">
+    <h1>Case Converter</h1>
+    <p>Paste your text, then click any format. Everything is converted in your browser.</p>
+  </section>
+
+  <!-- Paste your AdSense code inside this div when approved -->
+  <div class="ad-slot"></div>
+
+  <main class="card">
+    <textarea id="text" placeholder="Paste or type your text here...">hello world. THIS IS A TEST sentence for the case converter tool.</textarea>
+    <div class="row" style="margin-top:14px">
+      <button class="btn small" data-case="upper">UPPER CASE</button>
+      <button class="btn small" data-case="lower">lower case</button>
+      <button class="btn small" data-case="title">Title Case</button>
+      <button class="btn small" data-case="sentence">Sentence case</button>
+      <button class="btn small" data-case="camel">camelCase</button>
+      <button class="btn small" data-case="pascal">PascalCase</button>
+      <button class="btn small" data-case="snake">snake_case</button>
+      <button class="btn small" data-case="kebab">kebab-case</button>
+      <button class="btn small" data-case="constant">CONSTANT_CASE</button>
+      <button class="btn small" data-case="alternating">aLtErNaTiNg</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn secondary" id="btn-copy">Copy</button>
+      <button class="btn secondary" id="btn-download">Download .txt</button>
+      <button class="btn danger" id="btn-clear">Clear</button>
+    </div>
+  </main>
+
+  <section class="card">
+    <h2>About the formats</h2>
+    <p><b>camelCase</b> joins words and capitalizes every word except the first. <b>snake_case</b> and <b>kebab-case</b> are common in code and file names. <b>Title Case</b> capitalizes the first letter of each word, and <b>Sentence case</b> capitalizes only the start of each sentence.</p>
+    <h3>FAQ</h3>
+    <details>
+      <summary>Does it change Hindi text?</summary>
+      <p>Devanagari has no upper or lower case, so Hindi text stays unchanged. Mixed Hindi-English text keeps the Hindi words as they are.</p>
+    </details>
+  </section>
+
+  <footer>
+    <span>© <span id="year">2026</span> TextTools · Free browser tools</span>
+    <span><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></span>
+  </footer>
+</div>
+
+<script src="common.js"></script>
+<script>
+(function () {
+  var text = document.getElementById('text');
+
+  function words(s) {
+    return s.trim().split(/\s+/).filter(Boolean);
+  }
+  function titleCase(s) {
+    return s.replace(/\S+/g, function (w) {
+      return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+    });
+  }
+  function sentenceCase(s) {
+    return s.toLowerCase().replace(/(^\s*\w|[.!?।]\s+\w)/g, function (m) {
+      return m.toUpperCase();
+    });
+  }
+  function alternating(s) {
+    var i = 0;
+    return s.replace(/[A-Za-z]/g, function (c) {
+      var out = i % 2 === 0 ? c.toLowerCase() : c.toUpperCase();
+      i++;
+      return out;
+    });
+  }
+  function toCamel(s) {
+    return words(s).map(function (w, i) {
+      w = w.toLowerCase();
+      return i === 0 ? w : w.charAt(0).toUpperCase() + w.slice(1);
+    }).join('');
+  }
+  function toPascal(s) {
+    return words(s).map(function (w) {
+      w = w.toLowerCase();
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }).join('');
+  }
+  function joinWith(s, sep, upper) {
+    return words(s).map(function (w) {
+      w = w.toLowerCase();
+      return upper ? w.toUpperCase() : w;
+    }).join(sep);
+  }
+
+  var transforms = {
+    upper: function (s) { return s.toUpperCase(); },
+    lower: function (s) { return s.toLowerCase(); },
+    title: titleCase,
+    sentence: sentenceCase,
+    camel: toCamel,
+    pascal: toPascal,
+    snake: function (s) { return joinWith(s, '_', false); },
+    kebab: function (s) { return joinWith(s, '-', false); },
+    constant: function (s) { return joinWith(s, '_', true); },
+    alternating: alternating
+  };
+
+  document.querySelectorAll('[data-case]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var fn = transforms[btn.dataset.case];
+      if (!fn) return;
+      text.value = fn(text.value);
+      window.ttToast('Converted');
+      text.focus();
+    });
+  });
+
+  document.getElementById('btn-copy').addEventListener('click', function () {
+    if (!text.value) { window.ttToast('Nothing to copy'); return; }
+    window.ttCopy(text.value);
+  });
+  document.getElementById('btn-download').addEventListener('click', function () {
+    if (!text.value) { window.ttToast('Nothing to download'); return; }
+    window.ttDownload('case-converted.txt', text.value);
+  });
+  document.getElementById('btn-clear').addEventListener('click', function () {
+    text.value = '';
+    text.focus();
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

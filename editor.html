@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f4f9">
+<title>Free Online Text Editor — Auto-save, Hindi Typing, Speech & OCR | TextTools</title>
+<meta name="description" content="A free browser-based text editor with auto-save, dark mode, Hindi typing in English letters, speech-to-text, image to text, share links and QR codes. Nothing is uploaded to a server.">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="logo" href="index.html">Text<span>Tools</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="word-counter.html">Word Counter</a>
+      <a href="hindi-typing.html">Hindi Typing</a>
+      <a href="image-to-text.html">Image to Text</a>
+      <a href="editor.html">Editor</a>
+    </nav>
+    <div class="header-actions">
+      <select id="lang-select" title="Language" aria-label="Language">
+        <option value="en">English</option>
+        <option value="hi">हिंदी</option>
+        <option value="hinglish">Hinglish</option>
+      </select>
+      <button id="theme-btn" type="button">🌙</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 data-i18n="heading">Text Editor</h1>
+    <p data-i18n="subtitle">Write in English or Hindi, dictate with your voice, pull text out of images, and share notes as a link or QR code — all inside your browser.</p>
+    <div class="badges">
+      <span class="badge" data-i18n="badgeOffline">Works offline</span>
+      <span class="badge" data-i18n="badgePrivate">Nothing uploaded</span>
+      <span class="badge" data-i18n="badgeFree">Free, no sign-up</span>
+    </div>
+  </section>
+
+  <!-- Paste your AdSense code inside this div when approved -->
+  <div class="ad-slot" id="ad-slot"></div>
+
+  <main class="card">
+    <textarea id="editor" data-i18n-placeholder="placeholder" placeholder="Start typing here..."></textarea>
+
+    <div class="stats">
+      <span id="word-count">Words: 0</span>
+      <span id="char-count">Characters: 0</span>
+      <span id="char-count-no-space">(no spaces): 0</span>
+      <span id="save-status"></span>
+    </div>
+
+    <p class="hint" id="hindi-hint" hidden data-i18n="hindiHint">Hindi mode is ON — type in English (namaste) and each finished word turns into नमस्ते.</p>
+
+    <div class="row" style="margin-top:14px">
+      <label for="filename" data-i18n="fileName" style="white-space:nowrap">File name:</label>
+      <input type="text" id="filename" value="my-notes" style="flex:1;min-width:140px">
+      <span class="hint">.txt</span>
+    </div>
+
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="btn-download" data-i18n="download">Download</button>
+      <button class="btn secondary" id="btn-copy" data-i18n="copy">Copy</button>
+      <button class="btn secondary" id="btn-open">Open File</button>
+      <button class="btn danger" id="btn-clear" data-i18n="clear">Clear</button>
+    </div>
+
+    <div class="row" style="margin-top:10px">
+      <button class="btn ghost" id="btn-hindi" title="Type in English, get Devanagari">हिंदी टाइपिंग</button>
+      <button class="btn ghost" id="btn-speak">🎤 <span data-i18n="speak">Speak</span></button>
+      <button class="btn ghost" id="btn-ocr">🖼️ <span data-i18n="ocr">Image to Text</span></button>
+      <button class="btn ghost" id="btn-share">🔗 <span data-i18n="share">Share Link</span></button>
+      <button class="btn ghost" id="btn-qr">▦ QR</button>
+      <button class="btn ghost" id="btn-notes">📒 <span data-i18n="notes">Notes</span></button>
+    </div>
+
+    <input type="file" id="file-input" accept=".txt,.md,.json,.csv,.html,.css,.js,text/*" hidden>
+    <input type="file" id="image-input" accept="image/*" hidden>
+  </main>
+
+  <section class="card">
+    <h2>Why this editor is different</h2>
+    <p>Most online editors send your text to a server. This one keeps everything in your browser's local storage, so your notes never leave your device. It also understands Devanagari properly: character counts use grapheme clusters, so a letter with a matra counts as one character instead of two.</p>
+    <h3>Keyboard shortcuts</h3>
+    <p><kbd>Ctrl</kbd> + <kbd>S</kbd> download &nbsp;·&nbsp; <kbd>Ctrl</kbd> + <kbd>B</kbd> dark mode &nbsp;·&nbsp; <kbd>Tab</kbd> indents inside the editor.</p>
+    <h3>FAQ</h3>
+    <details>
+      <summary>Where are my notes saved?</summary>
+      <p>In your browser's localStorage on this device. Clearing browser data removes them, so download anything important.</p>
+    </details>
+    <details>
+      <summary>Does Hindi typing need an internet connection?</summary>
+      <p>No. The English-to-Devanagari converter runs locally in JavaScript. Only the speech and OCR features use browser APIs that may download language data the first time.</p>
+    </details>
+    <details>
+      <summary>Is my text private?</summary>
+      <p>Yes. Share links carry the text in the URL fragment, which browsers never send to the server. Image to text and speech run through your browser; the OCR language model is downloaded once from a CDN.</p>
+    </details>
+  </section>
+
+  <footer>
+    <span>© <span id="year">2026</span> TextTools · Free browser tools</span>
+    <span>
+      <a href="about.html">About</a> ·
+      <a href="privacy.html">Privacy</a> ·
+      <a href="contact.html">Contact</a>
+    </span>
+  </footer>
+</div>
+
+<dialog id="share-dialog">
+  <h3 data-i18n="qrTitle">Share this note</h3>
+  <div id="qr-box"></div>
+  <p class="hint" id="qr-url" style="word-break:break-all"></p>
+  <div class="row" style="margin-top:12px">
+    <button class="btn" id="qr-copy" data-i18n="copyLink">Copy link</button>
+    <button class="btn ghost" id="qr-close" data-i18n="close">Close</button>
+  </div>
+</dialog>
+
+<dialog id="ocr-dialog">
+  <h3 data-i18n="ocrTitle">Image to Text</h3>
+  <p class="hint" id="ocr-status"></p>
+  <textarea id="ocr-text" style="height:180px;margin-top:10px" hidden></textarea>
+  <div class="row" style="margin-top:12px">
+    <button class="btn" id="ocr-insert" hidden data-i18n="insert">Insert into editor</button>
+    <button class="btn ghost" id="ocr-close" data-i18n="close">Close</button>
+  </div>
+</dialog>
+
+<dialog id="notes-dialog">
+  <h3 data-i18n="notesTitle">My notes</h3>
+  <div class="row" style="margin-bottom:10px">
+    <button class="btn small" id="note-new" data-i18n="newNote">+ New note</button>
+    <button class="btn ghost small" id="notes-close" data-i18n="close">Close</button>
+  </div>
+  <div id="notes-list"></div>
+</dialog>
+
+<script src="qrcode.js"></script>
+<script src="translit.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ================= i18n ================= */
+  var I18N = {
+    en: {
+      title: 'Free Text Editor — Auto-save, Hindi Typing & OCR | TextTools',
+      heading: 'Text Editor',
+      subtitle: 'Write in English or Hindi, dictate with your voice, pull text out of images, and share notes as a link or QR code — all inside your browser.',
+      badgeOffline: 'Works offline', badgePrivate: 'Nothing uploaded', badgeFree: 'Free, no sign-up',
+      adText: '[AdSense Banner Ad]',
+      placeholder: 'Start typing here...',
+      words: 'Words: {n}', chars: 'Characters: {n}', noSpaces: '(no spaces): {n}',
+      savedAt: '✓ Saved · {time}',
+      fileName: 'File name:',
+      download: 'Download', copy: 'Copy', clear: 'Clear',
+      openFile: 'Open File', speak: 'Speak', ocr: 'Image to Text', share: 'Share Link',
+      hindiHint: 'Hindi mode is ON — type in English (namaste) and each finished word turns into नमस्ते.',
+      hindiOn: 'Hindi typing is ON — type in English: namaste → नमस्ते',
+      toastTypeFirst: 'Type something first',
+      toastNothingToCopy: 'Nothing to copy — type something first',
+      toastCopied: 'Copied', toastCopyFail: 'Could not copy',
+      toastDownloaded: 'File downloaded', toastOpened: 'File opened',
+      toastReadFail: 'Could not read the file', toastTooBig: 'File is larger than 5MB',
+      toastCleared: 'Editor cleared',
+      confirmReplace: 'The editor already has text. Replace it?',
+      confirmClear: 'This will erase all text. Are you sure?',
+      shareEmpty: 'Type something before creating a share link',
+      shareCopied: 'Share link copied',
+      shareTooLong: 'This note is too long for a share link — download it instead',
+      sharedLoaded: 'Shared note loaded',
+      qrTitle: 'Share this note', qrTooLong: 'Note is too long for a QR code — use the link or download',
+      copyLink: 'Copy link', close: 'Close',
+      notes: 'Notes', notesTitle: 'My notes', newNote: '+ New note',
+      noNotes: 'No saved notes yet.',
+      untitled: 'Untitled note', delete: 'Delete',
+      confirmDeleteNote: 'Delete this note? This cannot be undone.',
+      noteMeta: '{n} words',
+      ocrTitle: 'Image to Text',
+      ocrLoading: 'Loading OCR engine (first time only)...',
+      ocrReading: 'Reading the image...',
+      ocrDone: 'Text extracted',
+      ocrFail: 'Could not read this image',
+      ocrEmpty: 'No text found in the image',
+      insert: 'Insert into editor',
+      speakUnsupported: 'Speech recognition is not supported in this browser (try Chrome or Edge)',
+      speakStop: 'Stop', listening: 'Listening… speak now',
+      speakDenied: 'Microphone permission denied'
+    },
+    hi: {
+      title: 'मुफ़्त टेक्स्ट एडिटर — ऑटो-सेव, हिंदी टाइपिंग | TextTools',
+      heading: 'टेक्स्ट एडिटर',
+      subtitle: 'English या हिंदी में लिखें, बोलकर लिखवाएँ, फ़ोटो से टेक्स्ट निकालें और नोट को लिंक या QR से शेयर करें — सब कुछ आपके ब्राउज़र में।',
+      badgeOffline: 'ऑफलाइन चलता है', badgePrivate: 'कुछ अपलोड नहीं होता', badgeFree: 'मुफ़्त, साइन-अप नहीं',
+      adText: '[AdSense बैनर विज्ञापन]',
+      placeholder: 'यहाँ लिखना शुरू करें...',
+      words: 'शब्द: {n}', chars: 'अक्षर: {n}', noSpaces: '(बिना स्पेस): {n}',
+      savedAt: '✓ सेव · {time}',
+      fileName: 'फ़ाइल नाम:',
+      download: 'डाउनलोड करें', copy: 'कॉपी करें', clear: 'साफ़ करें',
+      openFile: 'फ़ाइल खोलें', speak: 'बोलें', ocr: 'इमेज से टेक्स्ट', share: 'शेयर लिंक',
+      hindiHint: 'हिंदी मोड चालू है — English में लिखें (namaste), शब्द पूरा होते ही नमस्ते बन जाएगा।',
+      hindiOn: 'हिंदी टाइपिंग चालू — English में लिखें: namaste → नमस्ते',
+      toastTypeFirst: 'पहले कुछ लिखें',
+      toastNothingToCopy: 'कॉपी करने के लिए कुछ लिखें',
+      toastCopied: 'कॉपी हो गया', toastCopyFail: 'कॉपी नहीं हो सका',
+      toastDownloaded: 'फ़ाइल डाउनलोड हो गई', toastOpened: 'फ़ाइल खुल गई',
+      toastReadFail: 'फ़ाइल नहीं पढ़ी जा सकी', toastTooBig: 'फ़ाइल 5MB से बड़ी है',
+      toastCleared: 'एडिटर साफ़ हो गया',
+      confirmReplace: 'एडिटर में पहले से टेक्स्ट है। उसे बदलें?',
+      confirmClear: 'पूरा टेक्स्ट मिट जाएगा। पक्का?',
+      shareEmpty: 'लिंक बनाने से पहले कुछ लिखें',
+      shareCopied: 'शेयर लिंक कॉपी हो गया',
+      shareTooLong: 'नोट लिंक के लिए बहुत लंबा है — उसे डाउनलोड करें',
+      sharedLoaded: 'शेयर किया नोट खुल गया',
+      qrTitle: 'यह नोट शेयर करें', qrTooLong: 'QR के लिए नोट बहुत लंबा है — लिंक या डाउनलोड का इस्तेमाल करें',
+      copyLink: 'लिंक कॉपी करें', close: 'बंद करें',
+      notes: 'नोट्स', notesTitle: 'मेरे नोट्स', newNote: '+ नया नोट',
+      noNotes: 'अभी कोई नोट सेव नहीं है।',
+      untitled: 'बिना शीर्षक', delete: 'हटाएँ',
+      confirmDeleteNote: 'यह नोट हटाना है? इसे वापस नहीं लाया जा सकता।',
+      noteMeta: '{n} शब्द',
+      ocrTitle: 'इमेज से टेक्स्ट',
+      ocrLoading: 'OCR इंजन लोड हो रहा है (सिर्फ़ पहली बार)...',
+      ocrReading: 'इमेज पढ़ी जा रही है...',
+      ocrDone: 'टेक्स्ट निकल आया',
+      ocrFail: 'यह इमेज नहीं पढ़ी जा सकी',
+      ocrEmpty: 'इमेज में कोई टेक्स्ट नहीं मिला',
+      insert: 'एडिटर में डालें',
+      speakUnsupported: 'इस ब्राउज़र में स्पीच रिकग्निशन नहीं है (Chrome या Edge आज़माएँ)',
+      speakStop: 'रोकें', listening: 'सुन रहे हैं… अब बोलें',
+      speakDenied: 'माइक्रोफ़ोन की अनुमति नहीं मिली'
+    },
+    hinglish: {
+      title: 'Free Text Editor — Auto-save, Hindi Typing | TextTools',
+      heading: 'Text Editor',
+      subtitle: 'English ya Hindi mein likhein, bolke likhwayein, photo se text nikalein aur note ko link ya QR se share karein — sab browser mein.',
+      badgeOffline: 'Offline chalta hai', badgePrivate: 'Kuch upload nahi hota', badgeFree: 'Free, sign-up nahi',
+      adText: '[AdSense Banner Ad]',
+      placeholder: 'Yahan likhna shuru karein...',
+      words: 'Shabd: {n}', chars: 'Akshar: {n}', noSpaces: '(bina space): {n}',
+      savedAt: '✓ Save · {time}',
+      fileName: 'File ka naam:',
+      download: 'Download karein', copy: 'Copy karein', clear: 'Saaf karein',
+      openFile: 'File kholein', speak: 'Bolke likhein', ocr: 'Image se text', share: 'Share link',
+      hindiHint: 'Hindi mode ON hai — English mein likhein (namaste), pura shabd hote hi नमस्ते ban jayega.',
+      hindiOn: 'Hindi typing ON — English mein likhein: namaste → नमस्ते',
+      toastTypeFirst: 'Pehle kuch likhein',
+      toastNothingToCopy: 'Copy karne ke liye kuch likhein',
+      toastCopied: 'Copy ho gaya', toastCopyFail: 'Copy nahi ho saka',
+      toastDownloaded: 'File download ho gayi', toastOpened: 'File khul gayi',
+      toastReadFail: 'File nahi padhi ja saki', toastTooBig: 'File 5MB se badi hai',
+      toastCleared: 'Editor saaf ho gaya',
+      confirmReplace: 'Editor mein pehle se text hai. Badlein?',
+      confirmClear: 'Pura text mit jayega. Pakka?',
+      shareEmpty: 'Link banane se pehle kuch likhein',
+      shareCopied: 'Share link copy ho gaya',
+      shareTooLong: 'Note link ke liye bahut lamba hai — download kar lein',
+      sharedLoaded: 'Shared note khul gaya',
+      qrTitle: 'Yeh note share karein', qrTooLong: 'QR ke liye note bahut lamba hai — link ya download use karein',
+      copyLink: 'Link copy karein', close: 'Band karein',
+      notes: 'Notes', notesTitle: 'Mere notes', newNote: '+ Naya note',
+      noNotes: 'Abhi koi note save nahi hai.',
+      untitled: 'Bina title', delete: 'Delete karein',
+      confirmDeleteNote: 'Yeh note delete karna hai? Wapas nahi aayega.',
+      noteMeta: '{n} shabd',
+      ocrTitle: 'Image se Text',
+      ocrLoading: 'OCR engine load ho raha hai (sirf pehli baar)...',
+      ocrReading: 'Image padhi ja rahi hai...',
+      ocrDone: 'Text nikal aaya',
+      ocrFail: 'Yeh image nahi padhi ja saki',
+      ocrEmpty: 'Image mein koi text nahi mila',
+      insert: 'Editor mein daalein',
+      speakUnsupported: 'Is browser mein speech recognition nahi hai (Chrome ya Edge try karein)',
+      speakStop: 'Rokein', listening: 'Sun rahe hain… ab bolein',
+      speakDenied: 'Microphone ki permission nahi mili'
+    }
+  };
+
+  var currentLang = 'en';
+  function t(key, vars) {
+    var table = I18N[currentLang] || I18N.en;
+    var str = table[key] != null ? table[key] : (I18N.en[key] || key);
+    if (vars) Object.keys(vars).forEach(function (k) { str = str.split('{' + k + '}').join(vars[k]); });
+    return str;
+  }
+
+  /* ================= Elements ================= */
+  var editor = document.getElementById('editor');
+  var wordCount = document.getElementById('word-count');
+  var charCount = document.getElementById('char-count');
+  var charCountNoSpace = document.getElementById('char-count-no-space');
+  var saveStatus = document.getElementById('save-status');
+  var filenameInput = document.getElementById('filename');
+  var hindiHint = document.getElementById('hindi-hint');
+  var langSelect = document.getElementById('lang-select');
+  var fileInput = document.getElementById('file-input');
+  var imageInput = document.getElementById('image-input');
+  var shareDialog = document.getElementById('share-dialog');
+  var ocrDialog = document.getElementById('ocr-dialog');
+  var notesDialog = document.getElementById('notes-dialog');
+  var notesListEl = document.getElementById('notes-list');
+  var qrBox = document.getElementById('qr-box');
+  var qrUrl = document.getElementById('qr-url');
+  var ocrStatus = document.getElementById('ocr-status');
+  var ocrText = document.getElementById('ocr-text');
+  var ocrInsertBtn = document.getElementById('ocr-insert');
+
+  var hindiMode = false;
+  var saveTimer = null;
+  var speaking = false;
+  var recognition = null;
+
+  /* ================= Multi-note store ================= */
+  var notes = [];
+  var activeNoteId = null;
+
+  function readNotes() {
+    try {
+      var raw = window.ttStore.get('notes', '');
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function writeNotes() {
+    window.ttStore.set('notes', JSON.stringify(notes));
+  }
+
+  function activeNote() {
+    for (var i = 0; i < notes.length; i++) if (notes[i].id === activeNoteId) return notes[i];
+    return null;
+  }
+
+  function titleOf(text) {
+    var line = String(text || '').split('\n').filter(function (s) { return s.trim(); })[0];
+    if (!line) return t('untitled');
+    line = line.trim().replace(/\s+/g, ' ');
+    return line.length > 42 ? line.slice(0, 42) + '…' : line;
+  }
+
+  function saveCurrentIntoNote() {
+    var n = activeNote();
+    if (!n) return;
+    n.text = editor.value;
+    n.updated = Date.now();
+  }
+
+  function mirrorCurrent() {
+    window.ttStore.set('editor-content', editor.value);
+  }
+
+  function renderNotes() {
+    if (!notesListEl) return;
+    notesListEl.innerHTML = '';
+    if (!notes.length) {
+      var empty = document.createElement('p');
+      empty.className = 'hint';
+      empty.textContent = t('noNotes');
+      notesListEl.appendChild(empty);
+      return;
+    }
+
+    notes.slice().sort(function (a, b) { return b.updated - a.updated; }).forEach(function (n) {
+      var item = document.createElement('div');
+      item.className = 'note-item' + (n.id === activeNoteId ? ' active' : '');
+
+      var info = document.createElement('div');
+      info.style.minWidth = '0';
+      info.style.flex = '1';
+
+      var title = document.createElement('div');
+      title.className = 't';
+      title.textContent = titleOf(n.text);
+
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      var words = (n.text || '').trim() ? (n.text.trim().split(/\s+/).length) : 0;
+      var date = new Date(n.updated).toLocaleDateString(currentLang === 'en' ? 'en-GB' : undefined);
+      meta.textContent = date + ' · ' + t('noteMeta', { n: words });
+
+      info.appendChild(title);
+      info.appendChild(meta);
+
+      var del = document.createElement('button');
+      del.className = 'btn danger small x';
+      del.textContent = '×';
+      del.title = t('delete');
+      del.addEventListener('click', function (e) {
+        e.stopPropagation();
+        deleteNote(n.id);
+      });
+
+      item.appendChild(info);
+      item.appendChild(del);
+      item.addEventListener('click', function () {
+        switchNote(n.id);
+        notesDialog.close();
+      });
+      notesListEl.appendChild(item);
+    });
+  }
+
+  function switchNote(id) {
+    if (id === activeNoteId) return;
+    saveCurrentIntoNote();
+    activeNoteId = id;
+    window.ttStore.set('active-note', id);
+    var n = activeNote();
+    editor.value = n ? (n.text || '') : '';
+    updateStats();
+    mirrorCurrent();
+    writeNotes();
+  }
+
+  function createNote() {
+    saveCurrentIntoNote();
+    var id = 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    notes.unshift({ id: id, text: '', updated: Date.now() });
+    activeNoteId = id;
+    window.ttStore.set('active-note', id);
+    editor.value = '';
+    mirrorCurrent();
+    writeNotes();
+    updateStats();
+    renderNotes();
+    editor.focus();
+    window.ttToast(t('newNote').replace('+ ', ''));
+  }
+
+  function deleteNote(id) {
+    if (!confirm(t('confirmDeleteNote'))) return;
+    notes = notes.filter(function (n) { return n.id !== id; });
+    if (!notes.length) {
+      notes = [{ id: 'n' + Date.now().toString(36), text: '', updated: Date.now() }];
+    }
+    if (activeNoteId === id) {
+      activeNoteId = notes[0].id;
+      editor.value = notes[0].text || '';
+      updateStats();
+      mirrorCurrent();
+    }
+    window.ttStore.set('active-note', activeNoteId);
+    writeNotes();
+    renderNotes();
+  }
+
+  document.getElementById('btn-notes').addEventListener('click', function () {
+    saveCurrentIntoNote();
+    writeNotes();
+    renderNotes();
+    notesDialog.showModal();
+  });
+  document.getElementById('notes-close').addEventListener('click', function () { notesDialog.close(); });
+  document.getElementById('note-new').addEventListener('click', createNote);
+
+  /* ================= Stats ================= */
+  function updateStats() {
+    var text = editor.value;
+    var trimmed = text.trim();
+    var words = trimmed ? trimmed.split(/\s+/).length : 0;
+    wordCount.textContent = t('words', { n: words });
+    charCount.textContent = t('chars', { n: window.ttLength(text) });
+    charCountNoSpace.textContent = t('noSpaces', { n: window.ttLength(text.replace(/\s/g, '')) });
+  }
+
+  /* ================= Auto-save ================= */
+  function persist() {
+    saveCurrentIntoNote();
+    writeNotes();
+    window.ttStore.set('editor-content', editor.value);
+    window.ttStore.set('editor-filename', filenameInput.value);
+    var time = new Date().toLocaleTimeString(currentLang === 'hi' ? 'hi-IN' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
+    saveStatus.textContent = t('savedAt', { time: time });
+    saveStatus.style.opacity = '1';
+    clearTimeout(saveStatus._t);
+    saveStatus._t = setTimeout(function () { saveStatus.style.opacity = '0'; }, 1800);
+  }
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(persist, 400);
+  }
+
+  /* ================= Insert / clear ================= */
+  function insertAtCursor(text) {
+    var start = editor.selectionStart;
+    var end = editor.selectionEnd;
+    editor.value = editor.value.slice(0, start) + text + editor.value.slice(end);
+    var pos = start + text.length;
+    editor.setSelectionRange(pos, pos);
+    editor.focus();
+    updateStats();
+    scheduleSave();
+  }
+
+  /* ================= Language ================= */
+  function applyLanguage(lang, save) {
+    currentLang = I18N[lang] ? lang : 'en';
+    document.documentElement.lang = currentLang;
+    document.title = t('title');
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = t(el.dataset.i18n);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      el.placeholder = t(el.dataset.i18nPlaceholder);
+    });
+
+    langSelect.value = currentLang;
+    saveStatus.style.opacity = '0';
+    updateStats();
+    if (notesDialog && notesDialog.open) renderNotes();
+    if (save) window.ttStore.set('editor-lang', currentLang);
+  }
+
+  /* ================= Hindi typing ================= */
+  var BOUNDARY = /[\s.,!?;:()\[\]{}"'\/\\\-]/;
+
+  function setHindiMode(on) {
+    hindiMode = on;
+    document.getElementById('btn-hindi').classList.toggle('active', on);
+    hindiHint.hidden = !on;
+    window.ttStore.set('hindi-mode', on ? '1' : '0');
+  }
+
+  document.getElementById('btn-hindi').addEventListener('click', function () {
+    setHindiMode(!hindiMode);
+    if (hindiMode) window.ttToast(t('hindiOn'));
+  });
+
+  function maybeTransliterate(e) {
+    if (!hindiMode || !e.data || !BOUNDARY.test(e.data)) return;
+    var caret = editor.selectionStart;
+    var value = editor.value;
+    var upto = caret - 1; // the boundary char sits right before the caret
+    if (upto < 0) return;
+    var before = value.slice(0, upto);
+    var m = /([A-Za-z]+)$/.exec(before);
+    if (!m) return;
+    var word = m[1];
+    var dev = window.transliterateWord(word);
+    if (!dev || dev === word) return;
+    var start = upto - word.length;
+    editor.value = value.slice(0, start) + dev + value.slice(upto);
+    var pos = start + dev.length + 1;
+    editor.setSelectionRange(pos, pos);
+  }
+
+  /* ================= Toolbar: file actions ================= */
+  document.getElementById('btn-download').addEventListener('click', function () {
+    if (!editor.value) { window.ttToast(t('toastTypeFirst')); return; }
+    var name = (filenameInput.value.trim() || 'my-notes').replace(/[\\/:*?"<>|]/g, '-').replace(/\.txt$/i, '');
+    window.ttDownload((name || 'my-notes') + '.txt', editor.value);
+    persist();
+    window.ttToast(t('toastDownloaded'));
+  });
+
+  document.getElementById('btn-copy').addEventListener('click', function () {
+    if (!editor.value) { window.ttToast(t('toastNothingToCopy')); return; }
+    window.ttCopy(editor.value, t('toastCopied'));
+  });
+
+  document.getElementById('btn-open').addEventListener('click', function () { fileInput.click(); });
+
+  fileInput.addEventListener('change', function () {
+    var file = fileInput.files[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { window.ttToast(t('toastTooBig')); fileInput.value = ''; return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      if (!editor.value || confirm(t('confirmReplace'))) {
+        editor.value = reader.result;
+        filenameInput.value = file.name.replace(/\.[^.]+$/, '') || 'my-notes';
+        updateStats();
+        scheduleSave();
+        window.ttToast(t('toastOpened'));
+      }
+    };
+    reader.onerror = function () { window.ttToast(t('toastReadFail')); };
+    reader.readAsText(file, 'UTF-8');
+    fileInput.value = '';
+  });
+
+  document.getElementById('btn-clear').addEventListener('click', function () {
+    if (!editor.value) return;
+    if (!confirm(t('confirmClear'))) return;
+    editor.value = '';
+    updateStats();
+    window.ttStore.remove('editor-content');
+    editor.focus();
+    window.ttToast(t('toastCleared'));
+  });
+
+  /* ================= Share + QR ================= */
+  function shareUrl() {
+    return location.href.split('#')[0] + '#t=' + window.ttEncodeShare(editor.value);
+  }
+
+  document.getElementById('btn-share').addEventListener('click', function () {
+    if (!editor.value) { window.ttToast(t('shareEmpty')); return; }
+    var url = shareUrl();
+    if (url.length > 6000) { window.ttToast(t('shareTooLong')); return; }
+    window.ttCopy(url, t('shareCopied'));
+  });
+
+  document.getElementById('btn-qr').addEventListener('click', function () {
+    if (!editor.value) { window.ttToast(t('shareEmpty')); return; }
+    if (typeof qrcode !== 'function') { window.ttToast('QR library not loaded'); return; }
+    var url = shareUrl();
+    if (url.length > 1500) { window.ttToast(t('qrTooLong')); return; }
+    try {
+      var qr = qrcode(0, 'L');
+      qr.addData(url);
+      qr.make();
+      qrBox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+      qrUrl.textContent = url;
+      shareDialog.showModal();
+    } catch (err) {
+      window.ttToast(t('qrTooLong'));
+    }
+  });
+
+  document.getElementById('qr-copy').addEventListener('click', function () {
+    window.ttCopy(shareUrl(), t('shareCopied'));
+  });
+  document.getElementById('qr-close').addEventListener('click', function () { shareDialog.close(); });
+
+  /* ================= Speech to text ================= */
+  function speakButtonLabel() {
+    var span = document.querySelector('#btn-speak span');
+    span.textContent = speaking ? t('speakStop') : t('speak');
+    document.getElementById('btn-speak').classList.toggle('active', speaking);
+  }
+
+  document.getElementById('btn-speak').addEventListener('click', function () {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { window.ttToast(t('speakUnsupported')); return; }
+
+    if (speaking && recognition) { recognition.stop(); return; }
+
+    recognition = new SR();
+    recognition.lang = currentLang === 'hi' ? 'hi-IN' : 'en-IN';
+    recognition.continuous = true;
+    recognition.interimResults = true;
+
+    recognition.onresult = function (ev) {
+      var finalText = '';
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        if (ev.results[i].isFinal) finalText += ev.results[i][0].transcript;
+      }
+      if (finalText) {
+        var needsSpace = editor.value && /\S$/.test(editor.value) ? ' ' : '';
+        insertAtCursor(needsSpace + finalText);
+      }
+    };
+    recognition.onerror = function (ev) {
+      if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') window.ttToast(t('speakDenied'));
+    };
+    recognition.onend = function () {
+      speaking = false;
+      speakButtonLabel();
+    };
+
+    try {
+      recognition.start();
+      speaking = true;
+      speakButtonLabel();
+      window.ttToast(t('listening'));
+    } catch (err) {
+      window.ttToast(t('speakUnsupported'));
+    }
+  });
+
+  /* ================= Image to text (OCR) ================= */
+  var tesseractLoading = null;
+  function loadTesseract() {
+    if (window.Tesseract) return Promise.resolve();
+    if (tesseractLoading) return tesseractLoading;
+    tesseractLoading = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+      s.onload = resolve;
+      s.onerror = function () { tesseractLoading = null; reject(new Error('CDN failed')); };
+      document.head.appendChild(s);
+    });
+    return tesseractLoading;
+  }
+
+  document.getElementById('btn-ocr').addEventListener('click', function () { imageInput.click(); });
+
+  imageInput.addEventListener('change', function () {
+    var file = imageInput.files[0];
+    if (!file) return;
+    imageInput.value = '';
+
+    ocrStatus.textContent = t('ocrLoading');
+    ocrText.hidden = true;
+    ocrText.value = '';
+    ocrInsertBtn.hidden = true;
+    ocrDialog.showModal();
+
+    loadTesseract()
+      .then(function () {
+        ocrStatus.textContent = t('ocrReading');
+        return window.Tesseract.recognize(file, 'eng+hin', {
+          logger: function (m) {
+            if (m.status === 'recognizing text') {
+              ocrStatus.textContent = t('ocrReading') + ' ' + Math.round(m.progress * 100) + '%';
+            }
+          }
+        });
+      })
+      .then(function (result) {
+        var text = (result && result.data && result.data.text || '').trim();
+        if (!text) { ocrStatus.textContent = t('ocrEmpty'); return; }
+        ocrStatus.textContent = t('ocrDone');
+        ocrText.value = text;
+        ocrText.hidden = false;
+        ocrInsertBtn.hidden = false;
+      })
+      .catch(function () {
+        ocrStatus.textContent = t('ocrFail') + ' — internet needed for the OCR engine';
+      });
+  });
+
+  ocrInsertBtn.addEventListener('click', function () {
+    if (!ocrText.value) return;
+    var needsBreak = editor.value && !/\n$/.test(editor.value) ? '\n' : '';
+    insertAtCursor(needsBreak + ocrText.value);
+    ocrDialog.close();
+  });
+  document.getElementById('ocr-close').addEventListener('click', function () { ocrDialog.close(); });
+
+  /* ================= Editor events ================= */
+  editor.addEventListener('input', function (e) {
+    maybeTransliterate(e);
+    updateStats();
+    scheduleSave();
+  });
+
+  filenameInput.addEventListener('input', scheduleSave);
+
+  editor.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      var start = editor.selectionStart;
+      var end = editor.selectionEnd;
+      editor.value = editor.value.slice(0, start) + '\t' + editor.value.slice(end);
+      editor.selectionStart = editor.selectionEnd = start + 1;
+      updateStats();
+      scheduleSave();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    if (e.key.toLowerCase() === 's') { e.preventDefault(); document.getElementById('btn-download').click(); }
+  });
+
+  langSelect.addEventListener('change', function () { applyLanguage(langSelect.value, true); });
+
+  /* ================= Init ================= */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var storedName = window.ttStore.get('editor-filename', '');
+  if (storedName) filenameInput.value = storedName;
+
+  // Notes: restore the last active note; adopt text written by other tools
+  notes = readNotes();
+  var storedActive = window.ttStore.get('active-note', '');
+  var hasActive = false;
+  for (var ni = 0; ni < notes.length; ni++) if (notes[ni].id === storedActive) hasActive = true;
+  if (!hasActive) storedActive = notes.length ? notes[0].id : null;
+
+  if (!notes.length) {
+    notes = [{ id: 'n' + Date.now().toString(36), text: '', updated: Date.now() }];
+    storedActive = notes[0].id;
+  }
+  activeNoteId = storedActive;
+
+  var storedContent = window.ttStore.get('editor-content', '');
+  var currentNote = activeNote();
+  if (storedContent && currentNote && storedContent !== (currentNote.text || '')) {
+    currentNote.text = storedContent;
+    currentNote.updated = Date.now();
+  }
+  editor.value = currentNote ? (currentNote.text || '') : '';
+  window.ttStore.set('active-note', activeNoteId);
+  writeNotes();
+
+  // Load shared note from #t=...
+  (function loadShared() {
+    var m = location.hash.match(/[#&]t=([^&]+)/);
+    if (!m) return;
+    var decoded = window.ttDecodeShare(m[1]);
+    if (decoded == null) return;
+    editor.value = decoded;
+    var sharedNote = activeNote();
+    if (sharedNote) { sharedNote.text = decoded; sharedNote.updated = Date.now(); }
+    writeNotes();
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    setTimeout(function () { window.ttToast(t('sharedLoaded')); }, 300);
+  })();
+
+  var startLang = 'en';
+  var storedLang = window.ttStore.get('editor-lang', '');
+  if (storedLang && I18N[storedLang]) startLang = storedLang;
+  else if ((navigator.language || 'en').toLowerCase().indexOf('hi') === 0) startLang = 'hi';
+  applyLanguage(startLang, false);
+
+  setHindiMode(window.ttStore.get('hindi-mode', '0') === '1');
+  updateStats();
+})();
+</script>
+</body>
+</html>

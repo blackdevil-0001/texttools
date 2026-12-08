@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f4f9">
+<title>हिंदी · मराठी · ગુજરાતી ટાઇપિંગ — English में लिखें | TextTools</title>
+<meta name="description" content="Type in English letters and get Hindi, Marathi or Gujarati script instantly. No Indian keyboard needed. Free, private and works offline.">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="logo" href="index.html">Text<span>Tools</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="word-counter.html">Word Counter</a>
+      <a href="hindi-typing.html">Hindi Typing</a>
+      <a href="image-to-text.html">Image to Text</a>
+      <a href="editor.html">Editor</a>
+    </nav>
+    <div class="header-actions"><button id="theme-btn" type="button">🌙</button></div>
+  </header>
+
+  <section class="hero">
+    <h1>हिंदी · मराठी · ગુજરાતી ટાઇપિંગ</h1>
+    <p>English में लिखें, देवनागरी या ગુજરાતી में पाएँ। कोई भारतीय कीबोर्ड नहीं चाहिए — हर शब्द अपने-आप बदलता जाएगा।</p>
+    <div class="badges">
+      <span class="badge">मुफ़्त</span>
+      <span class="badge">कुछ अपलोड नहीं</span>
+      <span class="badge">ऑफलाइन चलता है</span>
+    </div>
+  </section>
+
+  <!-- Paste your AdSense code inside this div when approved -->
+  <div class="ad-slot"></div>
+
+  <main class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <label class="row" style="gap:8px;cursor:pointer">
+        <input type="checkbox" id="live" checked>
+        <span>टाइप करते ही बदलें (live conversion)</span>
+      </label>
+      <div class="row" style="gap:8px">
+        <label for="typing-lang" style="white-space:nowrap">भाषा / ભાષા:</label>
+        <select id="typing-lang" style="width:auto">
+          <option value="hindi">हिंदी</option>
+          <option value="marathi">मराठी</option>
+          <option value="gujarati">ગુજરાતી</option>
+        </select>
+      </div>
+    </div>
+
+    <textarea id="text" placeholder="Yahan English mein likhein... jaise: namaste duniya" style="height:220px"></textarea>
+
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="btn-convert">पूरा टेक्स्ट बदलें</button>
+      <button class="btn secondary" id="btn-copy">कॉपी करें</button>
+      <button class="btn secondary" id="btn-download">डाउनलोड</button>
+      <button class="btn ghost" id="btn-to-editor">एडिटर में खोलें</button>
+      <button class="btn danger" id="btn-clear">साफ़ करें</button>
+    </div>
+  </main>
+
+  <section class="card">
+    <h2>कैसे काम करता है</h2>
+    <p>जैसे ही आप कोई शब्द पूरा करके स्पेस या विराम चिह्न लगाते हैं, वह शब्द देवनागरी में बदल जाता है। जैसे <code>namaste</code> → <code>नमस्ते</code>, <code>bharat</code> → <code>भारत</code>, <code>shukriya</code> → <code>शुक्रिया</code>।</p>
+    <p><b>मराठी</b> के लिए वही देवनागरी लिपि इस्तेमाल होती है, और <b>ગુજરાતી</b> चुनने पर अक्षर ગુજરાતી લિપિમાં बदलते हैं — जैसे <code>namaste</code> → <code>નમસ્તે</code>।</p>
+    <p>अगर आप पहले से लिखा हुआ English टेक्स्ट एक साथ बदलना चाहते हैं, तो <b>"पूरा टेक्स्ट बदलें"</b> दबाएँ।</p>
+
+    <h3>कीबोर्ड मैपिंग</h3>
+    <table id="cheat">
+      <thead><tr><th>आप लिखें</th><th>देवनागरी</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <h3>सामान्य प्रश्न</h3>
+    <details>
+      <summary>क्या इंटरनेट की ज़रूरत है?</summary>
+      <p>नहीं। बदलाव पूरी तरह आपके ब्राउज़र में होता है, कुछ भी सर्वर पर नहीं भेजा जाता।</p>
+    </details>
+    <details>
+      <summary>कुछ शब्द गलत क्यों बनते हैं?</summary>
+      <p>English स्पेलिंग में हिंदी की आधी आवाज़ें नहीं दिखतीं (जैसे <i>kya</i> बनाम <i>kyā</i>)। आम शब्दों के लिए शब्दकोश पहले से जोड़ा गया है, और आप चाहें तो हाथ से सुधार सकते हैं।</p>
+    </details>
+    <details>
+      <summary>टेक्स्ट का क्या होता है?</summary>
+      <p>जब तक आप साफ़ नहीं करते, यह इसी ब्राउज़र की लोकल स्टोरेज में रहता है।</p>
+    </details>
+  </section>
+
+  <footer>
+    <span>© <span id="year">2026</span> TextTools · मुफ़्त ब्राउज़र टूल</span>
+    <span><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></span>
+  </footer>
+</div>
+
+<script src="translit.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  var text = document.getElementById('text');
+  var live = document.getElementById('live');
+  var langSel = document.getElementById('typing-lang');
+  var BOUNDARY = /[\s.,!?;:()\[\]{}"'\/\\\-।]/;
+
+  function currentScript() {
+    var info = (window.TR_SCRIPT_INFO || {})[langSel.value];
+    return info ? info.script : 'devanagari';
+  }
+
+  function syncPlaceholder() {
+    var info = (window.TR_SCRIPT_INFO || {})[langSel.value];
+    if (info) text.placeholder = info.placeholder;
+  }
+
+  function convertLastWord() {
+    var caret = text.selectionStart;
+    var value = text.value;
+    var upto = caret - 1;
+    if (upto < 0) return;
+    var m = /([A-Za-z]+)$/.exec(value.slice(0, upto));
+    if (!m) return;
+    var dev = window.transliterateWord(m[1], currentScript());
+    if (!dev || dev === m[1]) return;
+    var start = upto - m[1].length;
+    text.value = value.slice(0, start) + dev + value.slice(upto);
+    var pos = start + dev.length + 1;
+    text.setSelectionRange(pos, pos);
+  }
+
+  text.addEventListener('input', function (e) {
+    if (live.checked && e.data && BOUNDARY.test(e.data)) convertLastWord();
+    window.ttStore.set('hindi-draft', text.value);
+  });
+
+  document.getElementById('btn-convert').addEventListener('click', function () {
+    if (!text.value.trim()) { window.ttToast('पहले कुछ लिखें'); return; }
+    text.value = window.transliterate(text.value, currentScript());
+    window.ttStore.set('hindi-draft', text.value);
+  });
+
+  document.getElementById('btn-copy').addEventListener('click', function () {
+    if (!text.value) { window.ttToast('कॉपी करने के लिए कुछ लिखें'); return; }
+    window.ttCopy(text.value, 'कॉपी हो गया');
+  });
+
+  document.getElementById('btn-download').addEventListener('click', function () {
+    if (!text.value) { window.ttToast('डाउनलोड के लिए कुछ लिखें'); return; }
+    window.ttDownload('typing-' + langSel.value + '.txt', text.value);
+  });
+
+  document.getElementById('btn-to-editor').addEventListener('click', function () {
+    window.ttStore.set('editor-content', text.value);
+    window.ttStore.set('hindi-mode', '0');
+    location.href = 'editor.html';
+  });
+
+  document.getElementById('btn-clear').addEventListener('click', function () {
+    if (!text.value) return;
+    if (!confirm('पूरा टेक्स्ट मिट जाएगा। पक्का?')) return;
+    text.value = '';
+    window.ttStore.set('hindi-draft', '');
+    text.focus();
+  });
+
+  live.addEventListener('change', function () {
+    window.ttStore.set('typing-live', live.checked ? '1' : '0');
+  });
+
+  langSel.addEventListener('change', function () {
+    window.ttStore.set('typing-lang', langSel.value);
+    syncPlaceholder();
+    text.focus();
+  });
+
+  // Cheat sheet
+  var tbody = document.querySelector('#cheat tbody');
+  (window.TR_KEYBOARD_HELP || []).forEach(function (row) {
+    var tr = document.createElement('tr');
+    var td1 = document.createElement('td');
+    var td2 = document.createElement('td');
+    td1.innerHTML = '<code>' + row[0] + '</code>';
+    td2.textContent = row[1];
+    tr.appendChild(td1);
+    tr.appendChild(td2);
+    tbody.appendChild(tr);
+  });
+
+  // Restore draft and preferences
+  var draft = window.ttStore.get('hindi-draft', '');
+  if (draft) text.value = draft;
+
+  var savedLang = window.ttStore.get('typing-lang', 'hindi');
+  if (window.TR_SCRIPT_INFO && window.TR_SCRIPT_INFO[savedLang]) langSel.value = savedLang;
+  live.checked = window.ttStore.get('typing-live', '1') !== '0';
+
+  syncPlaceholder();
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

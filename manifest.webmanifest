@@ -1,0 +1,26 @@
+{
+  "name": "TextTools — Editor, Counter, Hindi Typing",
+  "short_name": "TextTools",
+  "description": "Private, offline-friendly text editor, word counter, Hindi typing, cleanup and OCR tools.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f4f9",
+  "theme_color": "#007bff",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Text Editor", "url": "./editor.html" },
+    { "name": "Word Counter", "url": "./word-counter.html" },
+    { "name": "Hindi Typing", "url": "./hindi-typing.html" }
+  ]
+}

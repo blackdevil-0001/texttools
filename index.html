@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f4f9">
+<title>TextTools — Free Text Editor, Word Counter, Hindi Typing & OCR</title>
+<meta name="description" content="Free browser tools that keep your text private: online text editor with auto-save, word counter, case converter, text cleanup, compare, English to Hindi typing and image to text.">
+<meta property="og:title" content="TextTools — Free, private text tools">
+<meta property="og:description" content="Text editor, word counter, Hindi typing and image to text. Everything runs in your browser — nothing is uploaded.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TextTools",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "description": "Free browser-based text editor, word counter, Hindi typing and image-to-text tools."
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="logo" href="index.html">Text<span>Tools</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="word-counter.html">Word Counter</a>
+      <a href="hindi-typing.html">Hindi Typing</a>
+      <a href="image-to-text.html">Image to Text</a>
+      <a href="editor.html">Editor</a>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-btn" type="button">🌙</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Simple text tools that respect your privacy</h1>
+    <p>Write, count, clean up and share text without uploading a single word. Everything runs in your browser — fast, free, and works offline once loaded.</p>
+    <div class="badges">
+      <span class="badge">Works offline</span>
+      <span class="badge">Nothing uploaded</span>
+      <span class="badge">Free · No sign-up</span>
+    </div>
+    <p style="margin-top:18px"><a class="btn" href="editor.html">Open the editor</a></p>
+  </section>
+
+  <!-- Paste your AdSense code inside this div when approved -->
+  <div class="ad-slot"></div>
+
+  <section class="grid">
+    <a class="tool-card" href="editor.html">
+      <div class="icon">📝</div>
+      <b>Text Editor</b>
+      <small>Auto-save, dark mode, Hindi typing, speech and share links.</small>
+    </a>
+    <a class="tool-card" href="word-counter.html">
+      <div class="icon">🔢</div>
+      <b>Word &amp; Character Counter</b>
+      <small>Live words, characters, sentences and reading time.</small>
+    </a>
+    <a class="tool-card" href="case-converter.html">
+      <div class="icon">Aa</div>
+      <b>Case Converter</b>
+      <small>UPPER, lower, Title, Sentence, camelCase, snake_case and more.</small>
+    </a>
+    <a class="tool-card" href="text-cleanup.html">
+      <div class="icon">🧹</div>
+      <b>Text Cleanup</b>
+      <small>Remove duplicate lines, extra spaces, sort lines and number them.</small>
+    </a>
+    <a class="tool-card" href="text-compare.html">
+      <div class="icon">⚖️</div>
+      <b>Text Compare</b>
+      <small>See exactly what changed between two versions of a text.</small>
+    </a>
+    <a class="tool-card" href="hindi-typing.html">
+      <div class="icon">अ</div>
+      <b>Hindi Typing</b>
+      <small>Type in English letters, get Devanagari instantly. No keyboard needed.</small>
+    </a>
+    <a class="tool-card" href="image-to-text.html">
+      <div class="icon">🖼️</div>
+      <b>Image to Text</b>
+      <small>Extract text from photos and screenshots with OCR.</small>
+    </a>
+  </section>
+
+  <section class="card">
+    <h2>Why people use TextTools</h2>
+    <h3>Private by design</h3>
+    <p>Your text stays in your browser's local storage. There is no account, no server-side copy and no tracking of what you type.</p>
+    <h3>Built for Hindi and English</h3>
+    <p>Character counts use grapheme clusters, so Hindi words like <code>नमस्ते</code> count correctly. The Hindi typing tool converts English letters to Devanagari as you type.</p>
+    <h3>Works offline</h3>
+    <p>Install the site as an app and use the editor, counter and converters without an internet connection. OCR and speech download language data the first time they run.</p>
+  </section>
+
+  <footer>
+    <span>© <span id="year">2026</span> TextTools · Free browser tools</span>
+    <span>
+      <a href="about.html">About</a> ·
+      <a href="privacy.html">Privacy</a> ·
+      <a href="contact.html">Contact</a>
+    </span>
+  </footer>
+</div>
+
+<script src="common.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

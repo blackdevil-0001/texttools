@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f4f9">
+<title>Text Cleanup — Remove Duplicate Lines, Extra Spaces &amp; Sort Lines | TextTools</title>
+<meta name="description" content="Clean up messy text: remove duplicate lines, trim spaces, drop empty lines, collapse whitespace, sort lines, reverse order and add line numbers. Free and private.">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="logo" href="index.html">Text<span>Tools</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="word-counter.html">Word Counter</a>
+      <a href="hindi-typing.html">Hindi Typing</a>
+      <a href="image-to-text.html">Image to Text</a>
+      <a href="editor.html">Editor</a>
+    </nav>
+    <div class="header-actions"><button id="theme-btn" type="button">🌙</button></div>
+  </header>
+
+  <section class="hero">
+    <h1>Text Cleanup</h1>
+    <p>Fix copied text in one click — duplicate lines, stray spaces, empty lines, unsorted lists and more.</p>
+  </section>
+
+  <!-- Paste your AdSense code inside this div when approved -->
+  <div class="ad-slot"></div>
+
+  <main class="card">
+    <textarea id="text" placeholder="Paste your messy text here..."></textarea>
+    <div class="row" style="margin-top:14px">
+      <button class="btn small" data-action="dedupe">Remove duplicate lines</button>
+      <button class="btn small" data-action="trim">Trim spaces</button>
+      <button class="btn small" data-action="empty">Remove empty lines</button>
+      <button class="btn small" data-action="spaces">Collapse spaces</button>
+      <button class="btn small" data-action="sort-asc">Sort A → Z</button>
+      <button class="btn small" data-action="sort-desc">Sort Z → A</button>
+      <button class="btn small" data-action="reverse">Reverse lines</button>
+      <button class="btn small" data-action="number">Number lines</button>
+      <button class="btn small" data-action="upper-first">Capitalize lines</button>
+      <button class="btn small" data-action="remove-all-spaces">Remove all spaces</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn secondary" id="btn-copy">Copy</button>
+      <button class="btn secondary" id="btn-download">Download .txt</button>
+      <button class="btn danger" id="btn-clear">Clear</button>
+    </div>
+  </main>
+
+  <section class="card">
+    <h2>What each action does</h2>
+    <ul>
+      <li><b>Remove duplicate lines</b> keeps the first copy of every line and drops repeats.</li>
+      <li><b>Trim spaces</b> removes leading and trailing whitespace on each line.</li>
+      <li><b>Remove empty lines</b> deletes blank lines, including lines with only spaces.</li>
+      <li><b>Collapse spaces</b> turns repeated spaces into one and removes spaces at line ends.</li>
+      <li><b>Sort</b> orders lines alphabetically, ignoring case; <b>Reverse</b> flips the order.</li>
+      <li><b>Number lines</b> adds a simple <code>1.</code> prefix to each line.</li>
+    </ul>
+    <h3>FAQ</h3>
+    <details>
+      <summary>Will it work with Hindi lines?</summary>
+      <p>Yes. Deduplication, trimming and sorting treat each line as plain text, so Hindi lists work exactly the same.</p>
+    </details>
+  </section>
+
+  <footer>
+    <span>© <span id="year">2026</span> TextTools · Free browser tools</span>
+    <span><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></span>
+  </footer>
+</div>
+
+<script src="common.js"></script>
+<script>
+(function () {
+  var text = document.getElementById('text');
+
+  function lines() { return text.value.split('\n'); }
+
+  var actions = {
+    dedupe: function () {
+      var seen = {};
+      return lines().filter(function (line) {
+        var key = line.trim();
+        if (seen[key]) return false;
+        seen[key] = true;
+        return true;
+      }).join('\n');
+    },
+    trim: function () {
+      return lines().map(function (l) { return l.trim(); }).join('\n');
+    },
+    empty: function () {
+      return lines().filter(function (l) { return l.trim() !== ''; }).join('\n');
+    },
+    spaces: function () {
+      return lines().map(function (l) {
+        return l.replace(/[ \t]{2,}/g, ' ').replace(/[ \t]+$/g, '');
+      }).join('\n');
+    },
+    'remove-all-spaces': function () {
+      return text.value.replace(/[ \t]+/g, '');
+    },
+    'sort-asc': function () {
+      return lines().slice().sort(function (a, b) {
+        return a.trim().toLowerCase().localeCompare(b.trim().toLowerCase());
+      }).join('\n');
+    },
+    'sort-desc': function () {
+      return lines().slice().sort(function (a, b) {
+        return b.trim().toLowerCase().localeCompare(a.trim().toLowerCase());
+      }).join('\n');
+    },
+    reverse: function () { return lines().reverse().join('\n'); },
+    number: function () {
+      var width = String(lines().length).length;
+      return lines().map(function (l, i) {
+        var n = String(i + 1);
+        while (n.length < width) n = ' ' + n;
+        return n + '. ' + l;
+      }).join('\n');
+    },
+    'upper-first': function () {
+      return lines().map(function (l) {
+        return l.replace(/\S/, function (c) { return c.toUpperCase(); });
+      }).join('\n');
+    }
+  };
+
+  document.querySelectorAll('[data-action]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!text.value) { window.ttToast('Paste some text first'); return; }
+      var before = text.value;
+      text.value = actions[btn.dataset.action]();
+      window.ttToast(text.value === before ? 'No change needed' : 'Done');
+      text.focus();
+    });
+  });
+
+  document.getElementById('btn-copy').addEventListener('click', function () {
+    if (!text.value) { window.ttToast('Nothing to copy'); return; }
+    window.ttCopy(text.value);
+  });
+  document.getElementById('btn-download').addEventListener('click', function () {
+    if (!text.value) { window.ttToast('Nothing to download'); return; }
+    window.ttDownload('cleaned-text.txt', text.value);
+  });
+  document.getElementById('btn-clear').addEventListener('click', function () {
+    text.value = '';
+    text.focus();
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

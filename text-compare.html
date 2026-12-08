@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f4f9">
+<title>Text Compare — Find Differences Between Two Texts | TextTools</title>
+<meta name="description" content="Compare two texts line by line and highlight what was added, removed or unchanged. Works with Hindi and English, free and private.">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="logo" href="index.html">Text<span>Tools</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="word-counter.html">Word Counter</a>
+      <a href="hindi-typing.html">Hindi Typing</a>
+      <a href="image-to-text.html">Image to Text</a>
+      <a href="editor.html">Editor</a>
+    </nav>
+    <div class="header-actions"><button id="theme-btn" type="button">🌙</button></div>
+  </header>
+
+  <section class="hero">
+    <h1>Text Compare</h1>
+    <p>Paste the original on the left and the new version on the right. Differences are highlighted line by line.</p>
+  </section>
+
+  <!-- Paste your AdSense code inside this div when approved -->
+  <div class="ad-slot"></div>
+
+  <main class="card">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div class="field">
+        <label for="left">Original text</label>
+        <textarea id="left" style="height:180px" placeholder="Original version..."></textarea>
+      </div>
+      <div class="field">
+        <label for="right">New text</label>
+        <textarea id="right" style="height:180px" placeholder="New version..."></textarea>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn" id="btn-compare">Compare</button>
+      <button class="btn secondary" id="btn-clear">Clear both</button>
+    </div>
+    <div class="stats" id="summary" style="margin-top:12px"></div>
+    <div class="diff" id="result" style="margin-top:12px" hidden></div>
+  </main>
+
+  <section class="card">
+    <h2>How the comparison works</h2>
+    <p>The tool uses a longest-common-subsequence algorithm on lines. Lines are matched in order, so inserted and deleted lines line up correctly even after big edits.</p>
+    <p><span style="background:var(--diff-add);padding:1px 6px;border-radius:4px">Green</span> lines were added, <span style="background:var(--diff-del);padding:1px 6px;border-radius:4px">red</span> lines were removed, and plain lines are unchanged.</p>
+    <h3>FAQ</h3>
+    <details>
+      <summary>Can I compare Hindi texts?</summary>
+      <p>Yes, any text works. Each line is compared as-is, so Hindi, English and mixed text all work.</p>
+    </details>
+    <details>
+      <summary>Is there a size limit?</summary>
+      <p>Very large texts (thousands of lines) still work, but comparisons beyond roughly 4 million line pairs fall back to a simpler check to keep the page responsive.</p>
+    </details>
+  </section>
+
+  <footer>
+    <span>© <span id="year">2026</span> TextTools · Free browser tools</span>
+    <span><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></span>
+  </footer>
+</div>
+
+<script src="common.js"></script>
+<script>
+(function () {
+  var left = document.getElementById('left');
+  var right = document.getElementById('right');
+  var result = document.getElementById('result');
+  var summary = document.getElementById('summary');
+
+  // Compare arrays of lines, return [{type, text}]
+  function diffLines(a, b) {
+    var n = a.length, m = b.length;
+    var out = [];
+
+    if (n * m > 4000000) {
+      // Too large for a full LCS: compare by position
+      var max = Math.max(n, m);
+      for (var k = 0; k < max; k++) {
+        if (a[k] == null) out.push({ type: 'add', text: b[k] });
+        else if (b[k] == null) out.push({ type: 'del', text: a[k] });
+        else if (a[k] === b[k]) out.push({ type: 'same', text: a[k] });
+        else { out.push({ type: 'del', text: a[k] }); out.push({ type: 'add', text: b[k] }); }
+      }
+      return out;
+    }
+
+    // LCS table
+    var dp = [];
+    for (var i = 0; i <= n; i++) {
+      dp[i] = new Array(m + 1).fill(0);
+    }
+    for (i = n - 1; i >= 0; i--) {
+      for (var j = m - 1; j >= 0; j--) {
+        dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    i = 0; j = 0;
+    while (i < n && j < m) {
+      if (a[i] === b[j]) { out.push({ type: 'same', text: a[i] }); i++; j++; }
+      else if (dp[i + 1][j] >= dp[i][j + 1]) { out.push({ type: 'del', text: a[i] }); i++; }
+      else { out.push({ type: 'add', text: b[j] }); j++; }
+    }
+    while (i < n) out.push({ type: 'del', text: a[i++] });
+    while (j < m) out.push({ type: 'add', text: b[j++] });
+    return out;
+  }
+
+  function render() {
+    var a = left.value.split('\n');
+    var b = right.value.split('\n');
+    if (left.value === '' && right.value === '') {
+      window.ttToast('Paste text in both boxes first');
+      return;
+    }
+
+    var rows = diffLines(a, b);
+    var added = 0, removed = 0, same = 0;
+    result.innerHTML = '';
+    var frag = document.createDocumentFragment();
+
+    rows.forEach(function (row) {
+      var div = document.createElement('div');
+      div.className = 'diff-line';
+      var sign = document.createElement('span');
+      sign.className = 'sign';
+      if (row.type === 'add') { div.classList.add('diff-add'); sign.textContent = '+'; added++; }
+      else if (row.type === 'del') { div.classList.add('diff-del'); sign.textContent = '−'; removed++; }
+      else { sign.textContent = ' '; same++; }
+      var body = document.createElement('span');
+      body.textContent = row.text === '' ? ' ' : row.text;
+      div.appendChild(sign);
+      div.appendChild(body);
+      frag.appendChild(div);
+    });
+
+    result.appendChild(frag);
+    result.hidden = false;
+    summary.innerHTML =
+      '<span>Added: <b style="color:var(--ok)">' + added + '</b></span>' +
+      '<span>Removed: <b style="color:var(--danger)">' + removed + '</b></span>' +
+      '<span>Unchanged: <b>' + same + '</b></span>';
+  }
+
+  document.getElementById('btn-compare').addEventListener('click', render);
+  document.getElementById('btn-clear').addEventListener('click', function () {
+    left.value = '';
+    right.value = '';
+    result.hidden = true;
+    result.innerHTML = '';
+    summary.innerHTML = '';
+    left.focus();
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

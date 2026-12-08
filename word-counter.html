@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f4f9">
+<title>Word &amp; Character Counter (Free, Live) — Hindi &amp; English | TextTools</title>
+<meta name="description" content="Count words, characters, sentences and reading time as you type. Correct Devanagari counting for Hindi, no sign-up, works offline.">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="logo" href="index.html">Text<span>Tools</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="word-counter.html">Word Counter</a>
+      <a href="hindi-typing.html">Hindi Typing</a>
+      <a href="image-to-text.html">Image to Text</a>
+      <a href="editor.html">Editor</a>
+    </nav>
+    <div class="header-actions"><button id="theme-btn" type="button">🌙</button></div>
+  </header>
+
+  <section class="hero">
+    <h1>Word &amp; Character Counter</h1>
+    <p>Paste or type your text — the counts update instantly. Works with Hindi, English and mixed text.</p>
+  </section>
+
+  <!-- Paste your AdSense code inside this div when approved -->
+  <div class="ad-slot"></div>
+
+  <main class="card">
+    <textarea id="text" placeholder="Paste or type your text here..."></textarea>
+    <div class="stats" id="stats"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" id="btn-copy">Copy text</button>
+      <button class="btn secondary" id="btn-download">Download .txt</button>
+      <button class="btn danger" id="btn-clear">Clear</button>
+    </div>
+  </main>
+
+  <section class="card">
+    <h2>How counting works</h2>
+    <p>Words are separated by spaces, new lines and punctuation. Characters are counted as <b>grapheme clusters</b>, so a Hindi letter written with a matra (like <code>कि</code>) counts as one character, not two.</p>
+    <p>Reading time is estimated at 200 words per minute, which is a common average for adults reading silently.</p>
+    <h3>FAQ</h3>
+    <details>
+      <summary>Does it count Hindi words correctly?</summary>
+      <p>Yes. Words are split on whitespace, and Devanagari punctuation like the danda (<code>।</code>) is treated as a sentence break.</p>
+    </details>
+    <details>
+      <summary>Is my text saved anywhere?</summary>
+      <p>No. Everything stays in your browser tab. Nothing is uploaded.</p>
+    </details>
+  </section>
+
+  <footer>
+    <span>© <span id="year">2026</span> TextTools · Free browser tools</span>
+    <span><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></span>
+  </footer>
+</div>
+
+<script src="common.js"></script>
+<script>
+(function () {
+  var text = document.getElementById('text');
+  var stats = document.getElementById('stats');
+
+  function update() {
+    var v = text.value;
+    var trimmed = v.trim();
+    var words = trimmed ? trimmed.split(/\s+/).length : 0;
+    var chars = window.ttLength(v);
+    var noSpace = window.ttLength(v.replace(/\s/g, ''));
+    var sentences = (v.match(/[.!?।]+(\s|$)/g) || []).length;
+    var paragraphs = v.split(/\n\s*\n/).filter(function (p) { return p.trim(); }).length;
+    var minutes = words / 200;
+    var reading = words === 0 ? '0 min' : (minutes < 1 ? '< 1 min' : Math.round(minutes) + ' min');
+
+    stats.innerHTML =
+      '<span>Words: <b>' + words + '</b></span>' +
+      '<span>Characters: <b>' + chars + '</b></span>' +
+      '<span>No spaces: <b>' + noSpace + '</b></span>' +
+      '<span>Sentences: <b>' + sentences + '</b></span>' +
+      '<span>Paragraphs: <b>' + paragraphs + '</b></span>' +
+      '<span>Reading time: <b>' + reading + '</b></span>';
+  }
+
+  text.addEventListener('input', update);
+  update();
+
+  document.getElementById('btn-copy').addEventListener('click', function () {
+    if (!text.value) { window.ttToast('Nothing to copy — paste some text first'); return; }
+    window.ttCopy(text.value);
+  });
+  document.getElementById('btn-download').addEventListener('click', function () {
+    if (!text.value) { window.ttToast('Nothing to download — paste some text first'); return; }
+    window.ttDownload('word-count-text.txt', text.value);
+  });
+  document.getElementById('btn-clear').addEventListener('click', function () {
+    text.value = '';
+    update();
+    text.focus();
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
