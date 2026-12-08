@@ -1,4 +1,4 @@
-﻿User-agent: *
+User-agent: *
 Allow: /
 
 Sitemap: https://blackdevil-0001.github.io/texttools/sitemap.xml
