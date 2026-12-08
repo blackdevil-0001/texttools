@@ -6,8 +6,45 @@
 <meta name="theme-color" content="#f4f4f9">
 <title>Word &amp; Character Counter (Free, Live) — Hindi &amp; English | TextTools</title>
 <meta name="description" content="Count words, characters, sentences and reading time as you type. Correct Devanagari counting for Hindi, no sign-up, works offline.">
+<meta property="og:title" content="Word &amp; Character Counter (Free, Live) — Hindi &amp; English">
+<meta property="og:description" content="Count words, characters, sentences and reading time live. Correct Hindi counting, private and offline.">
+<meta property="og:url" content="https://blackdevil-0001.github.io/texttools/word-counter.html">
+<link rel="canonical" href="https://blackdevil-0001.github.io/texttools/word-counter.html">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the counter work correctly for Hindi text?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Words are split on whitespace and the Devanagari danda (।) is treated as a sentence break. Characters are counted as grapheme clusters, so a letter with a matra counts as one character." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text saved or uploaded anywhere?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Counting happens inside your browser tab and nothing is uploaded or stored." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is reading time calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Reading time uses 200 words per minute, a common average for adults reading silently." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between characters and characters without spaces?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Characters includes every character, including spaces, tabs and line breaks. Characters without spaces ignores all whitespace, which is useful for character limits." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the counter offline?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. After the page has loaded once, it keeps working offline and can be installed as an app." }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -42,18 +79,57 @@
   </main>
 
   <section class="card">
-    <h2>How counting works</h2>
-    <p>Words are separated by spaces, new lines and punctuation. Characters are counted as <b>grapheme clusters</b>, so a Hindi letter written with a matra (like <code>कि</code>) counts as one character, not two.</p>
-    <p>Reading time is estimated at 200 words per minute, which is a common average for adults reading silently.</p>
-    <h3>FAQ</h3>
+    <h2>Free word and character counter</h2>
+    <p>This online word counter shows the number of words, characters (with and without spaces), sentences and paragraphs as you type, plus an estimated reading time. It is built for students, writers, editors and anyone posting to social media or applying for a job with a strict word limit.</p>
+    <h3>What gets counted</h3>
+    <ul>
+      <li><b>Words</b> — separated by spaces, line breaks and punctuation.</li>
+      <li><b>Characters</b> — counted as grapheme clusters, so a Hindi letter with a matra (like <code>कि</code>) counts as one character, not two.</li>
+      <li><b>Characters without spaces</b> — useful for titles, SMS and character limits.</li>
+      <li><b>Sentences</b> — a full stop, question mark, exclamation mark or the Devanagari danda (<code>।</code>) ends a sentence.</li>
+      <li><b>Paragraphs</b> — separated by blank lines.</li>
+      <li><b>Reading time</b> — estimated at 200 words per minute, a common average for adults reading silently.</li>
+    </ul>
+    <h3>How to count words in a document</h3>
+    <ol>
+      <li>Paste or type your text into the box above.</li>
+      <li>The counts update instantly — there is no button to press.</li>
+      <li>Use <b>Copy text</b> to keep the text on your clipboard, or <b>Download .txt</b> to save it as a file.</li>
+    </ol>
+    <h3>Where a word count helps</h3>
+    <p>Academic essays and exams often specify a limit such as 250 or 2,000 words. Social platforms and ad copy have character limits. Bloggers and SEO writers check length before publishing, and translators price work per word. Keeping this page open in a second tab makes it easy to check a limit while you write elsewhere.</p>
+    <h3>Frequently asked questions</h3>
     <details>
-      <summary>Does it count Hindi words correctly?</summary>
-      <p>Yes. Words are split on whitespace, and Devanagari punctuation like the danda (<code>।</code>) is treated as a sentence break.</p>
+      <summary>Does the counter work correctly for Hindi text?</summary>
+      <p>Yes. Words are split on whitespace and the danda (<code>।</code>) is treated as a sentence break. Characters are counted as grapheme clusters, so a letter with a matra counts as one character.</p>
     </details>
     <details>
-      <summary>Is my text saved anywhere?</summary>
-      <p>No. Everything stays in your browser tab. Nothing is uploaded.</p>
+      <summary>Is my text saved or uploaded anywhere?</summary>
+      <p>No. Counting happens inside your browser tab and nothing is uploaded or stored.</p>
     </details>
+    <details>
+      <summary>How is reading time calculated?</summary>
+      <p>Reading time uses 200 words per minute, a common average for adults reading silently.</p>
+    </details>
+    <details>
+      <summary>What is the difference between characters and characters without spaces?</summary>
+      <p><b>Characters</b> includes every character, including spaces, tabs and line breaks. <b>Characters without spaces</b> ignores all whitespace, which is useful for character limits.</p>
+    </details>
+    <details>
+      <summary>Can I use the counter offline?</summary>
+      <p>Yes. After the page has loaded once, it keeps working offline and can be installed as an app.</p>
+    </details>
+  </section>
+
+  <section class="card">
+    <h3>Related tools</h3>
+    <p>
+      <a href="editor.html">Text editor</a> ·
+      <a href="case-converter.html">Case converter</a> ·
+      <a href="text-cleanup.html">Text cleanup</a> ·
+      <a href="text-compare.html">Text compare</a> ·
+      <a href="hindi-typing.html">Hindi typing</a>
+    </p>
   </section>
 
   <footer>

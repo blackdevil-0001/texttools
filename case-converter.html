@@ -6,8 +6,40 @@
 <meta name="theme-color" content="#f4f4f9">
 <title>Case Converter — UPPER, lower, Title, camelCase &amp; snake_case | TextTools</title>
 <meta name="description" content="Convert text to uppercase, lowercase, title case, sentence case, camelCase, PascalCase, snake_case, kebab-case and more. Free and instant.">
+<meta property="og:title" content="Case Converter — UPPER, lower, Title, camelCase &amp; snake_case">
+<meta property="og:description" content="Convert text to any letter case instantly. Free, private and works on long text.">
+<meta property="og:url" content="https://blackdevil-0001.github.io/texttools/case-converter.html">
+<link rel="canonical" href="https://blackdevil-0001.github.io/texttools/case-converter.html">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the case converter change Hindi text?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Devanagari has no upper or lower case, so Hindi words stay unchanged while English words in the same text are converted normally." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which case should I use for programming?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Use camelCase for JavaScript variables and functions, PascalCase for classes and components, snake_case for Python variables and database columns, and kebab-case for CSS classes and file names." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert a very long document?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Conversion runs in your browser and handles long documents, limited only by your device's memory." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the text sent to a server?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The conversion happens entirely inside your browser, so nothing is uploaded." }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -53,13 +85,60 @@
   </main>
 
   <section class="card">
-    <h2>About the formats</h2>
-    <p><b>camelCase</b> joins words and capitalizes every word except the first. <b>snake_case</b> and <b>kebab-case</b> are common in code and file names. <b>Title Case</b> capitalizes the first letter of each word, and <b>Sentence case</b> capitalizes only the start of each sentence.</p>
-    <h3>FAQ</h3>
+    <h2>Free online case converter</h2>
+    <p>Paste any text and switch between ten letter cases in one click. Nothing is uploaded, so you can use it for private drafts, client emails, code snippets and exam notes. The converter also tidies irregular spacing inside camelCase, PascalCase, snake_case and kebab-case output.</p>
+    <h3>All supported formats</h3>
+    <table>
+      <thead><tr><th>Format</th><th>Example</th><th>Common use</th></tr></thead>
+      <tbody>
+        <tr><td>UPPER CASE</td><td>HELLO WORLD</td><td>Headings, warnings, emphasis</td></tr>
+        <tr><td>lower case</td><td>hello world</td><td>Casual text, tags, emails</td></tr>
+        <tr><td>Title Case</td><td>Hello World</td><td>Titles, headings, book names</td></tr>
+        <tr><td>Sentence case</td><td>Hello world</td><td>Normal sentences and paragraphs</td></tr>
+        <tr><td>camelCase</td><td>helloWorld</td><td>JavaScript variables and functions</td></tr>
+        <tr><td>PascalCase</td><td>HelloWorld</td><td>Classes, components, types</td></tr>
+        <tr><td>snake_case</td><td>hello_world</td><td>Python, database columns</td></tr>
+        <tr><td>kebab-case</td><td>hello-world</td><td>CSS classes, URLs, file names</td></tr>
+        <tr><td>CONSTANT_CASE</td><td>HELLO_WORLD</td><td>Constants and environment keys</td></tr>
+        <tr><td>aLtErNaTiNg</td><td>hElLo WoRlD</td><td>Memes, fun captions</td></tr>
+      </tbody>
+    </table>
+    <h3>How to use it</h3>
+    <ol>
+      <li>Paste or type your text in the box.</li>
+      <li>Click the case you want — the text changes immediately.</li>
+      <li>Click another format to convert again, then copy or download the result.</li>
+    </ol>
+    <h3>Why use a case converter instead of retyping?</h3>
+    <p>Retyping a heading or a list of variable names invites typos. Converting keeps every word and number exactly as written and only changes capitalisation. For code, camelCase and snake_case also remove spaces, which saves a second cleanup step.</p>
+    <h3>Frequently asked questions</h3>
     <details>
-      <summary>Does it change Hindi text?</summary>
-      <p>Devanagari has no upper or lower case, so Hindi text stays unchanged. Mixed Hindi-English text keeps the Hindi words as they are.</p>
+      <summary>Does the case converter change Hindi text?</summary>
+      <p>No. Devanagari has no upper or lower case, so Hindi words stay unchanged while English words in the same text are converted normally.</p>
     </details>
+    <details>
+      <summary>Which case should I use for programming?</summary>
+      <p>Use camelCase for JavaScript variables and functions, PascalCase for classes and components, snake_case for Python variables and database columns, and kebab-case for CSS classes and file names.</p>
+    </details>
+    <details>
+      <summary>Can I convert a very long document?</summary>
+      <p>Yes. Conversion runs in your browser and handles long documents, limited only by your device's memory.</p>
+    </details>
+    <details>
+      <summary>Is the text sent to a server?</summary>
+      <p>No. The conversion happens entirely inside your browser, so nothing is uploaded.</p>
+    </details>
+  </section>
+
+  <section class="card">
+    <h3>Related tools</h3>
+    <p>
+      <a href="word-counter.html">Word counter</a> ·
+      <a href="text-cleanup.html">Text cleanup</a> ·
+      <a href="text-compare.html">Text compare</a> ·
+      <a href="editor.html">Text editor</a> ·
+      <a href="hindi-typing.html">Hindi typing</a>
+    </p>
   </section>
 
   <footer>

@@ -6,8 +6,50 @@
 <meta name="theme-color" content="#f4f4f9">
 <title>Free Online Text Editor — Auto-save, Hindi Typing, Speech & OCR | TextTools</title>
 <meta name="description" content="A free browser-based text editor with auto-save, dark mode, Hindi typing in English letters, speech-to-text, image to text, share links and QR codes. Nothing is uploaded to a server.">
+<meta property="og:title" content="Free Online Text Editor — Auto-save, Hindi Typing, Speech &amp; OCR">
+<meta property="og:description" content="Write with auto-save, multiple notes, Hindi typing, speech-to-text, OCR, share links and QR codes. Nothing is uploaded.">
+<meta property="og:url" content="https://blackdevil-0001.github.io/texttools/editor.html">
+<link rel="canonical" href="https://blackdevil-0001.github.io/texttools/editor.html">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where are my notes saved?",
+      "acceptedAnswer": { "@type": "Answer", "text": "In your browser's local storage on this device. Clearing browser data removes them, so download anything important." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Hindi typing need an internet connection?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The English-to-Devanagari converter runs locally in JavaScript. Only speech and OCR use browser features that may download language data the first time." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text private?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Nothing is uploaded. Share links keep the text in the URL fragment, which browsers never send to a server, and OCR runs locally with a language model downloaded once." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I open and edit a text file?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use Open File to load a .txt, .md, .json, .csv, .html or .css file up to 5 MB and edit it in the browser." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the Notes feature do?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It keeps several notes in your browser and lets you switch between them. Every note is saved locally as you type." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the editor work offline?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Install the site as an app and the editor, word count and Hindi typing keep working without a connection. Speech and OCR need their browser or language data." }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -82,23 +124,63 @@
   </main>
 
   <section class="card">
-    <h2>Why this editor is different</h2>
-    <p>Most online editors send your text to a server. This one keeps everything in your browser's local storage, so your notes never leave your device. It also understands Devanagari properly: character counts use grapheme clusters, so a letter with a matra counts as one character instead of two.</p>
+    <h2>A free online text editor that stays private</h2>
+    <p>Most browser editors send your writing to a server. This one keeps every word in your browser's local storage, so drafts, notes and client text never leave your device. It is designed for quick writing, long-form drafting, exam practice and everyday note-taking in English and Hindi.</p>
+    <h3>What you can do</h3>
+    <ul>
+      <li><b>Auto-save</b> — the text is saved as you type, so a closed tab does not lose your work.</li>
+      <li><b>Multiple notes</b> — keep separate notes and switch between them from the Notes panel.</li>
+      <li><b>Hindi typing</b> — type English letters and each finished word becomes Devanagari.</li>
+      <li><b>Speech to text</b> — dictate instead of typing (Chrome or Edge).</li>
+      <li><b>Image to text</b> — pull text from a screenshot or photo into the editor.</li>
+      <li><b>Share links and QR codes</b> — send a note to another phone without an account.</li>
+      <li><b>Dark mode and three interface languages</b> — English, हिंदी and Hinglish.</li>
+    </ul>
+    <h3>Auto-save and multiple notes</h3>
+    <p>Your current note is stored in local storage and restored the next time you open the page on the same device. Use the Notes panel to create a new note, switch between notes or delete one you no longer need. Because notes stay on the device, downloading a copy is the best way to keep anything long-term.</p>
+    <h3>Hindi typing, speech and OCR</h3>
+    <p>Turn on Hindi typing and write in English letters — <code>namaste</code> becomes <code>नमस्ते</code> when you finish the word. The character counter understands Devanagari, so a letter with a matra counts as one character. Speech recognition uses your browser's built-in service, and image-to-text runs a local OCR engine after a one-time download.</p>
+    <h3>Share a note with a link or QR code</h3>
+    <p>A share link carries the text inside the URL fragment after the <code>#</code>, which browsers never send to a website. That means the note is not stored on any server, but anyone with the link can read it. Very long notes produce very long links, so use download instead. QR codes are handy for moving a short note from a computer to a phone.</p>
     <h3>Keyboard shortcuts</h3>
     <p><kbd>Ctrl</kbd> + <kbd>S</kbd> download &nbsp;·&nbsp; <kbd>Ctrl</kbd> + <kbd>B</kbd> dark mode &nbsp;·&nbsp; <kbd>Tab</kbd> indents inside the editor.</p>
-    <h3>FAQ</h3>
+    <h3>Frequently asked questions</h3>
     <details>
       <summary>Where are my notes saved?</summary>
-      <p>In your browser's localStorage on this device. Clearing browser data removes them, so download anything important.</p>
+      <p>In your browser's local storage on this device. Clearing browser data removes them, so download anything important.</p>
     </details>
     <details>
       <summary>Does Hindi typing need an internet connection?</summary>
-      <p>No. The English-to-Devanagari converter runs locally in JavaScript. Only the speech and OCR features use browser APIs that may download language data the first time.</p>
+      <p>No. The English-to-Devanagari converter runs locally in JavaScript. Only speech and OCR use browser features that may download language data the first time.</p>
     </details>
     <details>
       <summary>Is my text private?</summary>
-      <p>Yes. Share links carry the text in the URL fragment, which browsers never send to the server. Image to text and speech run through your browser; the OCR language model is downloaded once from a CDN.</p>
+      <p>Yes. Nothing is uploaded. Share links keep the text in the URL fragment, which browsers never send to a server, and OCR runs locally with a language model downloaded once.</p>
     </details>
+    <details>
+      <summary>Can I open and edit a text file?</summary>
+      <p>Yes. Use <b>Open File</b> to load a <code>.txt</code>, <code>.md</code>, <code>.json</code>, <code>.csv</code>, <code>.html</code> or <code>.css</code> file up to 5 MB and edit it in the browser.</p>
+    </details>
+    <details>
+      <summary>What does the Notes feature do?</summary>
+      <p>It keeps several notes in your browser and lets you switch between them. Every note is saved locally as you type.</p>
+    </details>
+    <details>
+      <summary>Does the editor work offline?</summary>
+      <p>Yes. Install the site as an app and the editor, word count and Hindi typing keep working without a connection. Speech and OCR need their browser or language data.</p>
+    </details>
+  </section>
+
+  <section class="card">
+    <h3>Related tools</h3>
+    <p>
+      <a href="word-counter.html">Word counter</a> ·
+      <a href="hindi-typing.html">Hindi typing</a> ·
+      <a href="image-to-text.html">Image to text</a> ·
+      <a href="case-converter.html">Case converter</a> ·
+      <a href="text-cleanup.html">Text cleanup</a> ·
+      <a href="text-compare.html">Text compare</a>
+    </p>
   </section>
 
   <footer>

@@ -1,5 +1,5 @@
-﻿/* TextTools service worker - fresh HTML, cached assets */
-const CACHE = 'texttools-v6';
+/* TextTools service worker - fresh HTML, cached assets */
+const CACHE = 'texttools-v7';
 const ASSETS = [
   './',
   './index.html',

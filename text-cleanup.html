@@ -6,8 +6,40 @@
 <meta name="theme-color" content="#f4f4f9">
 <title>Text Cleanup — Remove Duplicate Lines, Extra Spaces &amp; Sort Lines | TextTools</title>
 <meta name="description" content="Clean up messy text: remove duplicate lines, trim spaces, drop empty lines, collapse whitespace, sort lines, reverse order and add line numbers. Free and private.">
+<meta property="og:title" content="Text Cleanup — Remove Duplicate Lines, Extra Spaces &amp; Sort Lines">
+<meta property="og:description" content="Remove duplicate lines, extra spaces and blank lines, sort or number lines. Free and private.">
+<meta property="og:url" content="https://blackdevil-0001.github.io/texttools/text-cleanup.html">
+<link rel="canonical" href="https://blackdevil-0001.github.io/texttools/text-cleanup.html">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Will text cleanup work with Hindi lines?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Deduplication, trimming and sorting treat each line as plain text, so Hindi, Marathi and mixed lists work the same way." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is duplicate removal case-sensitive?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Lines are compared after trimming spaces, so Hello and hello are kept as two different lines." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I undo a cleanup action?",
+      "acceptedAnswer": { "@type": "Answer", "text": "There is no undo button. Copy or download the text first if you may need the original version." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text uploaded?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. All cleanup actions run locally in your browser." }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -53,20 +85,56 @@
   </main>
 
   <section class="card">
-    <h2>What each action does</h2>
+    <h2>Clean up messy text in one click</h2>
+    <p>Text copied from PDFs, spreadsheets, chat apps and websites often arrives with duplicate lines, double spaces, blank rows and odd capitalisation. This page fixes all of that in the browser, without uploading your data to a server.</p>
+    <h3>What each action does</h3>
     <ul>
-      <li><b>Remove duplicate lines</b> keeps the first copy of every line and drops repeats.</li>
+      <li><b>Remove duplicate lines</b> keeps the first copy of every line and drops repeats. Comparison ignores leading and trailing spaces but is case-sensitive.</li>
       <li><b>Trim spaces</b> removes leading and trailing whitespace on each line.</li>
-      <li><b>Remove empty lines</b> deletes blank lines, including lines with only spaces.</li>
+      <li><b>Remove empty lines</b> deletes blank lines, including lines that contain only spaces.</li>
       <li><b>Collapse spaces</b> turns repeated spaces into one and removes spaces at line ends.</li>
-      <li><b>Sort</b> orders lines alphabetically, ignoring case; <b>Reverse</b> flips the order.</li>
-      <li><b>Number lines</b> adds a simple <code>1.</code> prefix to each line.</li>
+      <li><b>Sort A → Z</b> and <b>Sort Z → A</b> order lines alphabetically, ignoring case.</li>
+      <li><b>Reverse lines</b> flips the order of the whole list.</li>
+      <li><b>Number lines</b> adds a <code>1.</code> prefix to each line, aligned for easy reading.</li>
+      <li><b>Capitalize lines</b> makes the first letter of every line uppercase.</li>
+      <li><b>Remove all spaces</b> deletes every space and tab, useful for codes and IDs.</li>
     </ul>
-    <h3>FAQ</h3>
+    <h3>When it helps</h3>
+    <p>Common jobs include cleaning a list of email addresses, removing repeated rows from an export, sorting a shopping or inventory list, numbering steps in a message, and fixing text pasted from a PDF where every line ends with extra spaces. Subtitle and caption files also benefit from trimming and blank-line removal.</p>
+    <h3>How to use it</h3>
+    <ol>
+      <li>Paste the messy text into the box.</li>
+      <li>Click the action you need. You can run several actions one after another.</li>
+      <li>Copy the result, download it as a <code>.txt</code> file, or open it in the editor for more work.</li>
+    </ol>
+    <h3>Frequently asked questions</h3>
     <details>
-      <summary>Will it work with Hindi lines?</summary>
-      <p>Yes. Deduplication, trimming and sorting treat each line as plain text, so Hindi lists work exactly the same.</p>
+      <summary>Will text cleanup work with Hindi lines?</summary>
+      <p>Yes. Deduplication, trimming and sorting treat each line as plain text, so Hindi, Marathi and mixed lists work the same way.</p>
     </details>
+    <details>
+      <summary>Is duplicate removal case-sensitive?</summary>
+      <p>Yes. Lines are compared after trimming spaces, so <code>Hello</code> and <code>hello</code> are kept as two different lines.</p>
+    </details>
+    <details>
+      <summary>Can I undo a cleanup action?</summary>
+      <p>There is no undo button. Copy or download the text first if you may need the original version.</p>
+    </details>
+    <details>
+      <summary>Is my text uploaded?</summary>
+      <p>No. All cleanup actions run locally in your browser.</p>
+    </details>
+  </section>
+
+  <section class="card">
+    <h3>Related tools</h3>
+    <p>
+      <a href="text-compare.html">Text compare</a> ·
+      <a href="word-counter.html">Word counter</a> ·
+      <a href="case-converter.html">Case converter</a> ·
+      <a href="editor.html">Text editor</a> ·
+      <a href="image-to-text.html">Image to text</a>
+    </p>
   </section>
 
   <footer>

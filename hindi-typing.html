@@ -1,13 +1,50 @@
 <!DOCTYPE html>
-<html lang="hi" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f4f9">
-<title>हिंदी · मराठी · ગુજરાતી ટાઇપિંગ — English में लिखें | TextTools</title>
+<title>English to Hindi Typing (Marathi &amp; Gujarati) — Free Online | TextTools</title>
 <meta name="description" content="Type in English letters and get Hindi, Marathi or Gujarati script instantly. No Indian keyboard needed. Free, private and works offline.">
+<meta property="og:title" content="English to Hindi Typing (Marathi &amp; Gujarati) — Free Online">
+<meta property="og:description" content="Type Hindi, Marathi or Gujarati using English letters. No special keyboard, nothing uploaded.">
+<meta property="og:url" content="https://blackdevil-0001.github.io/texttools/hindi-typing.html">
+<link rel="canonical" href="https://blackdevil-0001.github.io/texttools/hindi-typing.html">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need an internet connection for Hindi typing?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The English-to-Devanagari conversion runs entirely in your browser, so nothing is sent to a server." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a Hindi keyboard installed?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. You type normal English letters and the tool converts each finished word into Hindi script." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do some words come out wrong?",
+      "acceptedAnswer": { "@type": "Answer", "text": "English spelling does not show every Hindi sound, so ambiguous words can convert differently. A dictionary covers common words, and you can correct the rest by hand." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I type Marathi and Gujarati too?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Marathi uses Devanagari like Hindi, and the Gujarati option converts the same English input into the Gujarati script." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is my typed text saved?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A draft is kept in your browser's local storage until you clear it, so you can close the tab and come back later." }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -24,12 +61,12 @@
   </header>
 
   <section class="hero">
-    <h1>हिंदी · मराठी · ગુજરાતી ટાઇપિંગ</h1>
-    <p>English में लिखें, देवनागरी या ગુજરાતી में पाएँ। कोई भारतीय कीबोर्ड नहीं चाहिए — हर शब्द अपने-आप बदलता जाएगा।</p>
+    <h1>Hindi · Marathi · Gujarati Typing</h1>
+    <p>Type in English letters and get Devanagari or Gujarati script instantly. No Indian keyboard needed — each finished word converts automatically.</p>
     <div class="badges">
-      <span class="badge">मुफ़्त</span>
-      <span class="badge">कुछ अपलोड नहीं</span>
-      <span class="badge">ऑफलाइन चलता है</span>
+      <span class="badge">Free</span>
+      <span class="badge">Nothing uploaded</span>
+      <span class="badge">Works offline</span>
     </div>
   </section>
 
@@ -40,10 +77,10 @@
     <div class="row" style="justify-content:space-between;margin-bottom:10px">
       <label class="row" style="gap:8px;cursor:pointer">
         <input type="checkbox" id="live" checked>
-        <span>टाइप करते ही बदलें (live conversion)</span>
+        <span>Convert as I type (live)</span>
       </label>
       <div class="row" style="gap:8px">
-        <label for="typing-lang" style="white-space:nowrap">भाषा / ભાષા:</label>
+        <label for="typing-lang" style="white-space:nowrap">Language:</label>
         <select id="typing-lang" style="width:auto">
           <option value="hindi">हिंदी</option>
           <option value="marathi">मराठी</option>
@@ -52,46 +89,64 @@
       </div>
     </div>
 
-    <textarea id="text" placeholder="Yahan English mein likhein... jaise: namaste duniya" style="height:220px"></textarea>
+    <textarea id="text" placeholder="Type in English here, e.g. namaste duniya" style="height:220px"></textarea>
 
     <div class="row" style="margin-top:12px">
-      <button class="btn" id="btn-convert">पूरा टेक्स्ट बदलें</button>
-      <button class="btn secondary" id="btn-copy">कॉपी करें</button>
-      <button class="btn secondary" id="btn-download">डाउनलोड</button>
-      <button class="btn ghost" id="btn-to-editor">एडिटर में खोलें</button>
-      <button class="btn danger" id="btn-clear">साफ़ करें</button>
+      <button class="btn" id="btn-convert">Convert all text</button>
+      <button class="btn secondary" id="btn-copy">Copy</button>
+      <button class="btn secondary" id="btn-download">Download</button>
+      <button class="btn ghost" id="btn-to-editor">Open in editor</button>
+      <button class="btn danger" id="btn-clear">Clear</button>
     </div>
   </main>
 
   <section class="card">
-    <h2>कैसे काम करता है</h2>
-    <p>जैसे ही आप कोई शब्द पूरा करके स्पेस या विराम चिह्न लगाते हैं, वह शब्द देवनागरी में बदल जाता है। जैसे <code>namaste</code> → <code>नमस्ते</code>, <code>bharat</code> → <code>भारत</code>, <code>shukriya</code> → <code>शुक्रिया</code>।</p>
-    <p><b>मराठी</b> के लिए वही देवनागरी लिपि इस्तेमाल होती है, और <b>ગુજરાતી</b> चुनने पर अक्षर ગુજરાતી લિપિમાં बदलते हैं — जैसे <code>namaste</code> → <code>નમસ્તે</code>।</p>
-    <p>अगर आप पहले से लिखा हुआ English टेक्स्ट एक साथ बदलना चाहते हैं, तो <b>"पूरा टेक्स्ट बदलें"</b> दबाएँ।</p>
-
-    <h3>कीबोर्ड मैपिंग</h3>
+    <h2>Type Hindi in English letters</h2>
+    <p>This free online Hindi typing tool converts what you type in Roman (English) letters into Devanagari script. It is also called phonetic typing, Hinglish typing or transliteration: you keep using the normal QWERTY keyboard and the page writes in Hindi for you. No Hindi keyboard layout, no special software and no app to install.</p>
+    <h3>How phonetic typing works</h3>
+    <p>Each word is converted when you finish it with a space or punctuation mark. For example <code>namaste</code> becomes <code>नमस्ते</code>, <code>bharat</code> becomes <code>भारत</code>, <code>shukriya</code> becomes <code>शुक्रिया</code> and <code>duniya</code> becomes <code>दुनिया</code>. Turn off the live switch if you prefer to write the whole text in English first, then press <b>Convert all text</b> in one go.</p>
+    <h3>Hindi, Marathi and Gujarati</h3>
+    <p>Hindi and Marathi both use the Devanagari script, so the same input works for both languages. Gujarati has its own script, and the Gujarati option converts the same English words into it — for example <code>namaste</code> becomes <code>નમસ્તે</code>.</p>
+    <h3>Keyboard cheat sheet</h3>
     <table id="cheat">
-      <thead><tr><th>आप लिखें</th><th>देवनागरी</th></tr></thead>
+      <thead><tr><th>You type</th><th>Script</th></tr></thead>
       <tbody></tbody>
     </table>
-
-    <h3>सामान्य प्रश्न</h3>
+    <h3>Frequently asked questions</h3>
     <details>
-      <summary>क्या इंटरनेट की ज़रूरत है?</summary>
-      <p>नहीं। बदलाव पूरी तरह आपके ब्राउज़र में होता है, कुछ भी सर्वर पर नहीं भेजा जाता।</p>
+      <summary>Do I need an internet connection for Hindi typing?</summary>
+      <p>No. The English-to-Devanagari conversion runs entirely in your browser, so nothing is sent to a server.</p>
     </details>
     <details>
-      <summary>कुछ शब्द गलत क्यों बनते हैं?</summary>
-      <p>English स्पेलिंग में हिंदी की आधी आवाज़ें नहीं दिखतीं (जैसे <i>kya</i> बनाम <i>kyā</i>)। आम शब्दों के लिए शब्दकोश पहले से जोड़ा गया है, और आप चाहें तो हाथ से सुधार सकते हैं।</p>
+      <summary>Do I need a Hindi keyboard installed?</summary>
+      <p>No. You type normal English letters and the tool converts each finished word into Hindi script.</p>
     </details>
     <details>
-      <summary>टेक्स्ट का क्या होता है?</summary>
-      <p>जब तक आप साफ़ नहीं करते, यह इसी ब्राउज़र की लोकल स्टोरेज में रहता है।</p>
+      <summary>Why do some words come out wrong?</summary>
+      <p>English spelling does not show every Hindi sound, so ambiguous words can convert differently. A dictionary covers common words, and you can correct the rest by hand.</p>
+    </details>
+    <details>
+      <summary>Can I type Marathi and Gujarati too?</summary>
+      <p>Yes. Marathi uses Devanagari like Hindi, and the Gujarati option converts the same English input into the Gujarati script.</p>
+    </details>
+    <details>
+      <summary>Where is my typed text saved?</summary>
+      <p>A draft is kept in your browser's local storage until you clear it, so you can close the tab and come back later.</p>
     </details>
   </section>
 
+  <section class="card">
+    <h3>Related tools</h3>
+    <p>
+      <a href="editor.html">Text editor</a> ·
+      <a href="word-counter.html">Word counter</a> ·
+      <a href="image-to-text.html">Image to text</a> ·
+      <a href="case-converter.html">Case converter</a>
+    </p>
+  </section>
+
   <footer>
-    <span>© <span id="year">2026</span> TextTools · मुफ़्त ब्राउज़र टूल</span>
+    <span>© <span id="year">2026</span> TextTools · Free browser tools</span>
     <span><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></span>
   </footer>
 </div>
@@ -136,18 +191,18 @@
   });
 
   document.getElementById('btn-convert').addEventListener('click', function () {
-    if (!text.value.trim()) { window.ttToast('पहले कुछ लिखें'); return; }
+    if (!text.value.trim()) { window.ttToast('Type something first'); return; }
     text.value = window.transliterate(text.value, currentScript());
     window.ttStore.set('hindi-draft', text.value);
   });
 
   document.getElementById('btn-copy').addEventListener('click', function () {
-    if (!text.value) { window.ttToast('कॉपी करने के लिए कुछ लिखें'); return; }
-    window.ttCopy(text.value, 'कॉपी हो गया');
+    if (!text.value) { window.ttToast('Nothing to copy — type something first'); return; }
+    window.ttCopy(text.value, 'Copied');
   });
 
   document.getElementById('btn-download').addEventListener('click', function () {
-    if (!text.value) { window.ttToast('डाउनलोड के लिए कुछ लिखें'); return; }
+    if (!text.value) { window.ttToast('Nothing to download — type something first'); return; }
     window.ttDownload('typing-' + langSel.value + '.txt', text.value);
   });
 
@@ -159,7 +214,7 @@
 
   document.getElementById('btn-clear').addEventListener('click', function () {
     if (!text.value) return;
-    if (!confirm('पूरा टेक्स्ट मिट जाएगा। पक्का?')) return;
+    if (!confirm('This will erase all text. Are you sure?')) return;
     text.value = '';
     window.ttStore.set('hindi-draft', '');
     text.focus();

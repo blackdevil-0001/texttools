@@ -6,8 +6,40 @@
 <meta name="theme-color" content="#f4f4f9">
 <title>Text Compare — Find Differences Between Two Texts | TextTools</title>
 <meta name="description" content="Compare two texts line by line and highlight what was added, removed or unchanged. Works with Hindi and English, free and private.">
+<meta property="og:title" content="Text Compare — Find Differences Between Two Texts">
+<meta property="og:description" content="Compare two versions of a text and highlight added, removed and unchanged lines. Free and private.">
+<meta property="og:url" content="https://blackdevil-0001.github.io/texttools/text-compare.html">
+<link rel="canonical" href="https://blackdevil-0001.github.io/texttools/text-compare.html">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I compare Hindi texts?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each line is compared as plain text, so Hindi, English, Marathi and mixed text all work." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a size limit for the comparison?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Very large texts still work. Beyond roughly four million line pairs the tool switches to a simpler position-based check to keep the page responsive." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it show character-level differences?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Comparison is line by line. If a single word changes, the old line is shown in red and the new line in green." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my text uploaded?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The diff runs entirely in your browser and nothing is sent to a server." }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -51,18 +83,47 @@
   </main>
 
   <section class="card">
-    <h2>How the comparison works</h2>
-    <p>The tool uses a longest-common-subsequence algorithm on lines. Lines are matched in order, so inserted and deleted lines line up correctly even after big edits.</p>
+    <h2>Compare two texts online</h2>
+    <p>Paste an original version on the left and a revised version on the right, then press Compare. Added lines are highlighted in green, removed lines in red, and unchanged lines stay plain. The tool counts how many lines changed, so you can judge the size of an edit at a glance.</p>
+    <h3>How the comparison works</h3>
+    <p>The diff uses a longest-common-subsequence algorithm on lines. Lines are matched in order, so inserted and deleted lines still line up correctly after a large edit. Because the matching happens in your browser, long documents compare in milliseconds without uploading anything.</p>
     <p><span style="background:var(--diff-add);padding:1px 6px;border-radius:4px">Green</span> lines were added, <span style="background:var(--diff-del);padding:1px 6px;border-radius:4px">red</span> lines were removed, and plain lines are unchanged.</p>
-    <h3>FAQ</h3>
+    <h3>When to use a text comparison</h3>
+    <ul>
+      <li><b>Editing:</b> check what changed between two drafts of an article, essay or application.</li>
+      <li><b>Translation:</b> verify that a translated version kept every line of the source.</li>
+      <li><b>Code and config:</b> spot removed settings or added environment values.</li>
+      <li><b>Contracts:</b> compare two versions of an agreement line by line before signing.</li>
+    </ul>
+    <h3>Tips for precise results</h3>
+    <p>The comparison is line based, so formatting matters. If a whole paragraph sits on one line, a single word change marks the entire paragraph. Splitting the text into one sentence or one item per line produces a much clearer diff.</p>
+    <h3>Frequently asked questions</h3>
     <details>
       <summary>Can I compare Hindi texts?</summary>
-      <p>Yes, any text works. Each line is compared as-is, so Hindi, English and mixed text all work.</p>
+      <p>Yes. Each line is compared as plain text, so Hindi, English, Marathi and mixed text all work.</p>
     </details>
     <details>
-      <summary>Is there a size limit?</summary>
-      <p>Very large texts (thousands of lines) still work, but comparisons beyond roughly 4 million line pairs fall back to a simpler check to keep the page responsive.</p>
+      <summary>Is there a size limit for the comparison?</summary>
+      <p>Very large texts still work. Beyond roughly four million line pairs the tool switches to a simpler position-based check to keep the page responsive.</p>
     </details>
+    <details>
+      <summary>Does it show character-level differences?</summary>
+      <p>No. Comparison is line by line. If a single word changes, the old line is shown in red and the new line in green.</p>
+    </details>
+    <details>
+      <summary>Is my text uploaded?</summary>
+      <p>No. The diff runs entirely in your browser and nothing is sent to a server.</p>
+    </details>
+  </section>
+
+  <section class="card">
+    <h3>Related tools</h3>
+    <p>
+      <a href="text-cleanup.html">Text cleanup</a> ·
+      <a href="word-counter.html">Word counter</a> ·
+      <a href="case-converter.html">Case converter</a> ·
+      <a href="editor.html">Text editor</a>
+    </p>
   </section>
 
   <footer>

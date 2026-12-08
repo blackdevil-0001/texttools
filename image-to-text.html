@@ -6,8 +6,45 @@
 <meta name="theme-color" content="#f4f4f9">
 <title>Image to Text (OCR) — Free, No Upload | TextTools</title>
 <meta name="description" content="Extract text from images and screenshots with OCR in your browser. Supports English and Hindi. No sign-up, no image upload to a server.">
+<meta property="og:title" content="Image to Text (OCR) — Free, No Upload">
+<meta property="og:description" content="Extract editable text from photos and screenshots with OCR. English and Hindi, processed in your browser.">
+<meta property="og:url" content="https://blackdevil-0001.github.io/texttools/image-to-text.html">
+<link rel="canonical" href="https://blackdevil-0001.github.io/texttools/image-to-text.html">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does image to text support Hindi?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Choose Hindi only or English plus Hindi. Hindi OCR works best with clear printed text rather than handwriting." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the first extraction slow?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The OCR engine and language data are downloaded once. On a slow connection this can take a few seconds, and later runs are much faster." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my image uploaded to a server?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The image is read locally in your browser. Only the OCR engine and language data are downloaded from a CDN the first time." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which image formats and sizes are supported?",
+      "acceptedAnswer": { "@type": "Answer", "text": "PNG, JPG, WebP and BMP images up to 10 MB." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it read handwriting?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Handwriting is not reliable with this engine. It is designed for printed text, screenshots and photos of documents." }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -66,18 +103,56 @@
   </main>
 
   <section class="card">
-    <h2>How OCR works here</h2>
-    <p>The Tesseract.js engine runs inside your browser using WebAssembly. The first extraction downloads the language data (a few MB) from a CDN; after that your browser may cache it. Your image itself is read locally and is not sent anywhere.</p>
-    <p>For best results use a clear, straight, well-lit image. Screenshots usually work very well.</p>
-    <h3>FAQ</h3>
+    <h2>Extract text from images with OCR</h2>
+    <p>Upload a photo, screenshot or scanned document and the page converts it into editable, copyable text. OCR (optical character recognition) runs inside your browser using WebAssembly, so the image itself never leaves your device. This is useful for copying text from screenshots, digitising printed notes, reading text from a photo, or pulling captions out of an image before translating them.</p>
+    <h3>How to convert an image to text</h3>
+    <ol>
+      <li>Click the drop area and choose an image, or drag it onto the page.</li>
+      <li>Pick the language — English only, हिंदी only, or English + हिंदी for mixed documents.</li>
+      <li>Press <b>Extract text</b> and wait for the progress to finish.</li>
+      <li>Copy the result, download it as a <code>.txt</code> file, or send it to the editor for editing.</li>
+    </ol>
+    <h3>Supported formats and languages</h3>
+    <p>PNG, JPG, WebP and BMP images up to 10 MB are supported. English and Hindi are available; Hindi OCR works best on printed text, printed signs, newspapers and screenshots, and less well on handwriting.</p>
+    <h3>Tips for accurate OCR</h3>
+    <ul>
+      <li>Use a sharp, straight image — avoid blur and camera shake.</li>
+      <li>Make sure the text is well lit and has good contrast with the background.</li>
+      <li>Crop out unnecessary borders so the text fills the image.</li>
+      <li>Screenshots of documents usually give the best results.</li>
+      <li>For two languages in one image, choose <b>English + हिंदी</b>.</li>
+    </ul>
+    <h3>Frequently asked questions</h3>
     <details>
-      <summary>Does it support Hindi?</summary>
-      <p>Yes. Choose “हिंदी only” or “English + हिंदी”. Hindi OCR works best with printed text, not handwriting.</p>
+      <summary>Does image to text support Hindi?</summary>
+      <p>Yes. Choose Hindi only or English plus Hindi. Hindi OCR works best with clear printed text rather than handwriting.</p>
     </details>
     <details>
-      <summary>Why is the first run slow?</summary>
-      <p>The OCR engine and language data are downloaded once. On a slow connection this can take a few seconds.</p>
+      <summary>Why is the first extraction slow?</summary>
+      <p>The OCR engine and language data are downloaded once. On a slow connection this can take a few seconds, and later runs are much faster.</p>
     </details>
+    <details>
+      <summary>Is my image uploaded to a server?</summary>
+      <p>No. The image is read locally in your browser. Only the OCR engine and language data are downloaded from a CDN the first time.</p>
+    </details>
+    <details>
+      <summary>Which image formats and sizes are supported?</summary>
+      <p>PNG, JPG, WebP and BMP images up to 10 MB.</p>
+    </details>
+    <details>
+      <summary>Can it read handwriting?</summary>
+      <p>Handwriting is not reliable with this engine. It is designed for printed text, screenshots and photos of documents.</p>
+    </details>
+  </section>
+
+  <section class="card">
+    <h3>Related tools</h3>
+    <p>
+      <a href="editor.html">Text editor</a> ·
+      <a href="hindi-typing.html">Hindi typing</a> ·
+      <a href="text-cleanup.html">Text cleanup</a> ·
+      <a href="word-counter.html">Word counter</a>
+    </p>
   </section>
 
   <footer>
