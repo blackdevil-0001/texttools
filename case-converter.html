@@ -154,7 +154,12 @@
   var text = document.getElementById('text');
 
   function words(s) {
-    return s.trim().split(/\s+/).filter(Boolean);
+    return String(s)
+      .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+      .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+      .trim()
+      .split(/[^\p{L}\p{M}\p{N}]+/u)
+      .filter(Boolean);
   }
   function titleCase(s) {
     return s.replace(/\S+/g, function (w) {

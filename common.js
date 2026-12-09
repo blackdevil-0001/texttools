@@ -9,8 +9,11 @@
     document.documentElement.dataset.theme = theme;
     var btn = document.getElementById('theme-btn');
     if (btn) {
+      var label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
       btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-      btn.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      btn.title = label;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
     }
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#16181d' : '#f4f4f9');
@@ -87,8 +90,11 @@
     var a = document.createElement('a');
     a.download = filename;
     a.href = URL.createObjectURL(blob);
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(a.href);
+    document.body.removeChild(a);
+    // Revoke on the next tick so the click has started the download
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   };
 
   /* ---------- Share links (base64url in the hash, no server) ---------- */

@@ -175,6 +175,7 @@
   var result = document.getElementById('result');
   var pickedFile = null;
   var tesseractLoading = null;
+  var previewUrl = null;
 
   function loadTesseract() {
     if (window.Tesseract) return Promise.resolve();
@@ -194,11 +195,17 @@
     if (!/^image\//.test(file.type)) { window.ttToast('Please choose an image file'); return; }
     if (file.size > 10 * 1024 * 1024) { window.ttToast('Image is larger than 10 MB'); return; }
     pickedFile = file;
-    preview.src = URL.createObjectURL(file);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = URL.createObjectURL(file);
+    preview.src = previewUrl;
     previewWrap.hidden = false;
     extractBtn.disabled = false;
     statusEl.textContent = 'Image ready';
   }
+
+  window.addEventListener('pagehide', function () {
+    if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+  });
 
   drop.addEventListener('click', function () { fileInput.click(); });
   fileInput.addEventListener('change', function () { chooseFile(fileInput.files[0]); });

@@ -585,7 +585,7 @@
   /* ================= Language ================= */
   function applyLanguage(lang, save) {
     currentLang = I18N[lang] ? lang : 'en';
-    document.documentElement.lang = currentLang;
+    document.documentElement.lang = currentLang === 'hinglish' ? 'hi-Latn' : currentLang;
     document.title = t('title');
 
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
@@ -887,6 +887,7 @@
     var sharedNote = activeNote();
     if (sharedNote) { sharedNote.text = decoded; sharedNote.updated = Date.now(); }
     writeNotes();
+    window.ttStore.set('editor-content', decoded);
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     setTimeout(function () { window.ttToast(t('sharedLoaded')); }, 300);
   })();

@@ -154,11 +154,11 @@
 
   var actions = {
     dedupe: function () {
-      var seen = {};
+      var seen = new Set();
       return lines().filter(function (line) {
         var key = line.trim();
-        if (seen[key]) return false;
-        seen[key] = true;
+        if (seen.has(key)) return false;
+        seen.add(key);
         return true;
       }).join('\n');
     },
