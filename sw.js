@@ -27,7 +27,12 @@ const ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(ASSETS))
+      .then((cache) => Promise.all(ASSETS.map((url) =>
+        // cache: 'reload' bypasses the HTTP cache so an update never stores stale assets
+        fetch(url, { cache: 'reload' })
+          .then((response) => { if (response && response.ok) return cache.put(url, response); })
+          .catch(() => {})
+      )))
       .then(() => self.skipWaiting())
   );
 });
@@ -50,7 +55,7 @@ self.addEventListener('fetch', (event) => {
   // Pages: network first, so updates always show; fall back to cache offline
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then((response) => {
           const copy = response.clone();
           caches.open(CACHE).then((cache) => cache.put(request, copy));
