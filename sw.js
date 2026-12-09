@@ -1,5 +1,5 @@
 /* TextTools service worker - fresh HTML, cached assets */
-const CACHE = 'texttools-v8';
+const CACHE = 'texttools-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,9 @@ const ASSETS = [
   './text-compare.html',
   './hindi-typing.html',
   './image-to-text.html',
+  './remove-duplicate-lines.html',
+  './words-per-page.html',
+  './type-hindi-on-english-keyboard.html',
   './about.html',
   './privacy.html',
   './contact.html',
