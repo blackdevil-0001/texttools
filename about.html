@@ -29,20 +29,37 @@
     <div class="header-actions"><button id="theme-btn" type="button">🌙</button></div>
   </header>
 
-  <section class="hero"><h1>About TextTools</h1></section>
+  <section class="hero"><h1>About TextTools</h1><p>A focused set of free text tools that run in your browser, on your device.</p></section>
 
   <section class="card">
-    <p>TextTools is a small collection of free text utilities that run entirely in your browser: an editor, a word counter, a case converter, a cleanup tool, a text comparer, English-to-Hindi typing, and image-to-text OCR.</p>
-    <p>The idea is simple: useful tools should not require an account, should not upload your text, and should still work when your connection is slow or missing. That is why the whole site is plain HTML, CSS and JavaScript with no backend.</p>
-    <h2>What you get</h2>
+    <p>TextTools is a small collection of free text utilities that run entirely in your browser: an editor, a word counter, a case converter, a cleanup tool, a text comparer, English-to-Hindi typing, and image-to-text OCR. There is no account to create and no upload step — the text you paste stays on your device.</p>
+    <p>The idea is simple: useful tools should not require a sign-up, should not send your text to a server, and should still work when your connection is slow or missing. That is why the whole site is plain HTML, CSS and JavaScript with no backend and no database.</p>
+
+    <h2>Why this site exists</h2>
+    <p>Many "free online tool" pages are wrapped in pop-ups, countdowns and upload forms that send your text to an unknown server. That is a poor trade for a five-second task like counting words or changing letter case. TextTools was built as the opposite: open the page, do the job, close the tab. Nothing is stored unless you choose to save a note in the editor, and even then it is saved in your own browser.</p>
+
+    <h2>What you can do here</h2>
     <ul>
-      <li>Local auto-save in the editor — your notes stay on your device</li>
-      <li>Correct character counting for Hindi and other Indic scripts</li>
-      <li>English-to-Devanagari typing without a Hindi keyboard</li>
-      <li>Share links and QR codes that carry the note in the URL itself</li>
-      <li>Speech-to-text and image-to-text using built-in browser capabilities</li>
+      <li><a href="word-counter.html">Count words and characters</a> with correct handling of Hindi and other Indic scripts.</li>
+      <li><a href="editor.html">Write and edit notes</a> with local auto-save, share links and QR codes.</li>
+      <li><a href="case-converter.html">Convert letter case</a> between upper, lower, title and sentence case.</li>
+      <li><a href="text-cleanup.html">Clean messy text</a> — extra spaces, blank lines, invisible characters and smart quotes.</li>
+      <li><a href="text-compare.html">Compare two texts</a> and see exactly what changed.</li>
+      <li><a href="remove-duplicate-lines.html">Remove duplicate lines</a> while keeping the original order.</li>
+      <li><a href="words-per-page.html">Plan page length</a> with a words-per-page calculator for books, essays and scripts.</li>
+      <li><a href="hindi-typing.html">Type in Hindi</a> using English keys with live transliteration.</li>
+      <li><a href="type-hindi-on-english-keyboard.html">Follow the Hindi typing guide</a> if you are new to Devanagari input.</li>
+      <li><a href="image-to-text.html">Extract text from images</a> with OCR that runs locally in the browser.</li>
     </ul>
-    <p>Some features need the internet the first time they run (the OCR engine and speech recognition). Everything else works offline once loaded.</p>
+
+    <h2>How your text is handled</h2>
+    <p>Every tool processes text in the page itself. Nothing is posted to a server and nothing is logged. Two features download a model the first time you use them — the OCR engine and speech recognition — because they rely on browser capabilities; after that they work offline. The editor keeps a draft in local storage so a refresh does not lose your work, and you can clear it at any time.</p>
+
+    <h2>How the site is built</h2>
+    <p>The site is static: plain HTML, CSS and JavaScript, served from a CDN. A small service worker caches pages so previously visited tools open instantly and keep working without a connection. There is no framework to load, no server-side build and no user database, which also means there is nothing to breach.</p>
+
+    <h2>Keeping it free</h2>
+    <p>TextTools has no subscription, no paywall and no sign-up. If a tool saves you time, the best way to support it is to share the page with someone who needs it and to send bug reports or ideas through the <a href="contact.html">contact page</a>. Questions about data handling are answered in the <a href="privacy.html">privacy policy</a>.</p>
   </section>
 
   <footer>
